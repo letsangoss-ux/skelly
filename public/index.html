@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>La Team Skelly — Édition privée</title>
+<title>La Team Skelly — Édition Noël</title>
+<meta name="theme-color" content="#08131C">
 <link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/noel.css">
+<script src="/js/noel.js" defer></script>
 </head>
 <body>
 
@@ -13,9 +16,10 @@
     <div class="home-wrap">
       <header class="home-header">
         <div class="logo-mark home-logo">S</div>
-        <div class="eyebrow">Édition privée</div>
+        <div class="eyebrow">Édition Noël</div>
         <h1 class="title-xl home-title">La Team Skelly</h1>
         <p class="home-tagline">Skelly, skelly, skeleton. GO !</p>
+        <div class="noel-chip" id="noel-chip" hidden></div>
       </header>
 
       <div class="home-role-choice">
@@ -24,7 +28,7 @@
       </div>
 
       <footer class="home-footer">
-        <span>La Team Skelly — Édition privée</span>
+        <span>Joyeuses fêtes ✦</span>
         <a href="/admin.html">Administration →</a>
       </footer>
     </div>
@@ -40,27 +44,27 @@
 
       <nav class="home-game-list" id="game-list" aria-label="Choix du jeu">
         <a class="home-game-row" data-player="/player.html" data-host="/host.html">
-          <span class="home-game-num">I</span>
+          <span class="home-game-num">🎁</span>
           <span class="home-game-label">Quiz</span>
           <span class="home-game-arrow">→</span>
         </a>
         <a class="home-game-row" data-player="/impostor-player.html" data-host="/impostor-host.html">
-          <span class="home-game-num">II</span>
+          <span class="home-game-num">🎅</span>
           <span class="home-game-label">Imposteur</span>
           <span class="home-game-arrow">→</span>
         </a>
         <a class="home-game-row" data-player="/resiliance-player.html" data-host="/resiliance-host.html">
-          <span class="home-game-num">III</span>
+          <span class="home-game-num">⛄</span>
           <span class="home-game-label">Le jeu des problèmes</span>
           <span class="home-game-arrow">→</span>
         </a>
         <a class="home-game-row" data-player="/truth-player.html" data-host="/truth-host.html">
-          <span class="home-game-num">IV</span>
+          <span class="home-game-num">🔔</span>
           <span class="home-game-label">Vrai du faux</span>
           <span class="home-game-arrow">→</span>
         </a>
         <a class="home-game-row" data-player="/draw-player.html" data-host="/draw-host.html">
-          <span class="home-game-num">V</span>
+          <span class="home-game-num">✏️</span>
           <span class="home-game-label">Skelly's Drawing</span>
           <span class="home-game-arrow">→</span>
         </a>
