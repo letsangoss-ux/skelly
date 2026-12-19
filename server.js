@@ -2070,5 +2070,10 @@ io.on('connection', (socket) => {
   });
 });
 
+// ---- PROJECT ZERO (jeu d'enquête coopératif) ----
+const zeroEngine = require('./zero/engine')(io);
+process.on('SIGTERM', () => { zeroEngine.flushAll(); process.exit(0); });
+process.on('SIGINT', () => { zeroEngine.flushAll(); process.exit(0); });
+
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`✅ Serveur lancé ! Ouvrez votre navigateur sur http://localhost:${PORT}`));
