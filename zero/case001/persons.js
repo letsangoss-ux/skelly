@@ -10,7 +10,7 @@
 module.exports = {
   perrin: {
     name: 'Gaëlle Perrin', role: 'witness', age: 39, job: 'Opératrice SOC de nuit', from: 1, hue: 200,
-    bio: "Opératrice de nuit au centre de supervision d'AEGIS depuis 2022. Sérieuse, factuelle, peu bavarde. C'est elle qui a reçu l'alerte sur sa console le matin du 12 mars.",
+    bio: "Opératrice de nuit au centre de supervision de SKELLY depuis 2022. Sérieuse, factuelle, peu bavarde. C'est elle qui a reçu l'alerte sur sa console le matin du 12 mars.",
     relations: 'Collègue de Théo Brandt (même plateau). Aucun lien connu avec Helios-7.',
     schedule: "Poste de nuit du 11 au 12 mars : 21h00 – 07h00, console SOC, niveau 2.",
     motives: 'Aucun.',
@@ -26,7 +26,7 @@ module.exports = {
 
   lemoine: {
     name: 'Bastien Lemoine', role: 'witness', age: 52, job: 'Agent de sécurité (garde de nuit)', from: 5, hue: 30,
-    bio: "Garde de nuit à l'accueil d'AEGIS depuis neuf ans. Ancien militaire, rigide sur les procédures. Dormeur occasionnel, fumeur discret.",
+    bio: "Garde de nuit à l'accueil de SKELLY depuis neuf ans. Ancien militaire, rigide sur les procédures. Dormeur occasionnel, fumeur discret.",
     relations: "Connaît tout le personnel. Cordial avec Inès Calvet, qui lui ramène du café.",
     schedule: 'Poste de nuit du 11 au 12 mars : accueil principal et ronde extérieure à 00h30 et 03h30.',
     motives: 'Aucun motif direct.',
@@ -42,7 +42,7 @@ module.exports = {
 
   theo: {
     name: 'Théo Brandt', role: 'suspect', age: 27, job: 'Ingénieur sécurité (SOC)', from: 3, hue: 215,
-    bio: "Brillant, impulsif, passé par un lycée technique puis une école d'ingénieurs. Recruté chez AEGIS en 2026. A été écarté d'une promotion au profit d'un collègue plus ancien et l'a très mal vécu. Ses identifiants servent à l'intrusion.",
+    bio: "Brillant, impulsif, passé par un lycée technique puis une école d'ingénieurs. Recruté chez SKELLY en 2026. A été écarté d'une promotion au profit d'un collègue plus ancien et l'a très mal vécu. Ses identifiants servent à l'intrusion.",
     relations: "Supérieur direct : Adrien Morel, dont il critique ouvertement les méthodes. Ami de Gaëlle Perrin.",
     schedule: "Nuit du 11 au 12 mars : badge d'entrée 21h05, sortie 06h50. Affecté au plateau SOC, niveau 2.",
     motives: "Rancune professionnelle contre sa hiérarchie. Compétences techniques suffisantes pour l'intrusion.",
@@ -69,12 +69,12 @@ module.exports = {
     motives: "Culpabilité et rancœur. Aurait pu vouloir faire éclater la vérité sur Helios-7.",
     secret: "Est « ARIANE », la source de la journaliste Lucie Fabre. A fourni à ZERO l'accès au service de temps hérité d'Helios et les journaux d'arrêt du centre.",
     questions: [
-      { id: 'q1', ch: 3, q: "Avez-vous encore des liens avec AEGIS ?", a: "Aucun depuis mon départ. J'ai signé un accord, je le respecte. Je ne passe même plus devant leurs locaux.", sets: ['marc_denies_ties'] },
+      { id: 'q1', ch: 3, q: "Avez-vous encore des liens avec SKELLY ?", a: "Aucun depuis mon départ. J'ai signé un accord, je le respecte. Je ne passe même plus devant leurs locaux.", sets: ['marc_denies_ties'] },
       { id: 'q2', ch: 3, q: "Où étiez-vous la nuit du 11 au 12 mars ?", a: "À Lyon, pour un rendez-vous client le lendemain matin. Hôtel Terminus. Vous pouvez vérifier la facture." },
       { id: 'q3', ch: 3, q: "Que s'est-il passé à Helios-7 le 14 novembre 2023 ?", a: "Un incident électrique. C'est le rapport officiel. J'étais sur place cette nuit-là... On m'a demandé de ne pas en parler. Je ne parle pas." },
       { id: 'q4', ch: 3, q: 'Connaissez-vous la journaliste Lucie Fabre ?', a: "Non. Je lis la presse, comme tout le monde.", sets: ['marc_denies_lucie'] },
       { id: 'q5', ch: 3, q: 'Que contenait votre équipe de nuit à Helios-7 ?', a: "Quatre jeunes techniciens. Brillants. Je... préfère ne pas en parler davantage." },
-      { id: 'q6', ch: 4, q: "Pourquoi un serveur AEGIS se synchroniserait-il sur l'horloge de votre société ?", a: "Un vieux contrat de maintenance du service de temps pour le matériel hérité d'Helios. Je n'ai rien fait avec, juré.", requires: ['marc_cracked'] },
+      { id: 'q6', ch: 4, q: "Pourquoi un serveur SKELLY se synchroniserait-il sur l'horloge de votre société ?", a: "Un vieux contrat de maintenance du service de temps pour le matériel hérité d'Helios. Je n'ai rien fait avec, juré.", requires: ['marc_cracked'] },
       { id: 'q7', ch: 4, q: "Qui a utilisé ce service de temps ?", a: "Quelqu'un à qui j'ai donné des accès. Quelqu'un qui n'a plus rien d'autre à perdre. Je ne dirai pas son nom — même si vous le trouverez, je pense.", requires: ['marc_cracked'], sets: ['marc_hints_survivor'] },
       { id: 'q8', ch: 4, q: "Vous aviez des documents de l'époque d'Helios ?", a: "Une copie des journaux d'arrêt du centre. C'est la seule preuve qui reste. Elle est en lieu sûr, sous une forme que vous apprendrez à lire.", requires: ['marc_cracked'] },
     ],
@@ -85,8 +85,8 @@ module.exports = {
   },
 
   adrien: {
-    name: 'Adrien Morel', role: 'suspect', age: 45, job: "Directeur technique d'AEGIS", from: 3, hue: 0,
-    bio: "Directeur technique d'AEGIS. Ancien ingénieur militaire, méthodique et froid. Supervisait Helios-7 pour l'agence. Totalement loyal envers la Directrice Marchetti — et jamais en retard sur un dossier sensible.",
+    name: 'Adrien Morel', role: 'suspect', age: 45, job: "Directeur technique de SKELLY", from: 3, hue: 0,
+    bio: "Directeur technique de SKELLY. Ancien ingénieur militaire, méthodique et froid. Supervisait Helios-7 pour l'agence. Totalement loyal envers la Directrice Marchetti — et jamais en retard sur un dossier sensible.",
     relations: "Supérieur de Théo Brandt. Ancien supérieur de Marc Delorme sur le dossier Helios. Très proche de la Directrice.",
     schedule: "Nuit du 11 au 12 mars : visioconférence avec Singapour de 01h00 à 03h05, depuis son domicile (accès VPN).",
     motives: "Avoir un intérêt direct à ce que l'affaire Helios-7 reste enterrée.",
@@ -107,7 +107,7 @@ module.exports = {
   lucie: {
     name: 'Lucie Fabre', role: 'suspect', age: 31, job: "Journaliste d'investigation indépendante", from: 3, hue: 330,
     bio: "Journaliste indépendante spécialisée dans les marchés publics et les scandales d'État. A publié en 2024 un article sur Helios-7 intitulé « La panne qui cache tout ». Gauchère, directe, tenace. Elle refuse de nommer ses sources.",
-    relations: "Source anonyme (« ARIANE ») qui lui parle d'Helios-7. Aucun lien professionnel avec AEGIS.",
+    relations: "Source anonyme (« ARIANE ») qui lui parle d'Helios-7. Aucun lien professionnel avec SKELLY.",
     schedule: "Nuit du 11 au 12 mars : animait une émission en direct sur une radio associative de 02h00 à 03h00 (enregistrement horodaté).",
     motives: "Vérité et notoriété. Possède une partie du dossier Helios.",
     secret: "Sa source ARIANE est Marc Delorme.",
@@ -115,7 +115,7 @@ module.exports = {
       { id: 'q1', ch: 3, q: "Avez-vous publié sur Helios-7 ?", a: "Jamais. Je ne connais pas ce site.", sets: ['lucie_denies_post'] },
       { id: 'q2', ch: 3, q: "Où étiez-vous cette nuit-là ?", a: "À l'antenne, en direct, de 2h à 3h du matin. Vous pouvez demander à la radio, tout est archivé." },
       { id: 'q3', ch: 3, q: "Connaissez-vous Marc Delorme ?", a: "Non. Qui est-ce ?", sets: ['lucie_denies_marc'] },
-      { id: 'q4', ch: 3, q: 'Avez-vous des sources chez AEGIS ?', a: "Je ne réponds pas à cette question. Le secret des sources est protégé par la loi." },
+      { id: 'q4', ch: 3, q: 'Avez-vous des sources chez SKELLY ?', a: "Je ne réponds pas à cette question. Le secret des sources est protégé par la loi." },
       { id: 'q5', ch: 4, q: "Que prévoyez-vous de publier prochainement ?", a: "Une liste de quatre noms. Mais je n'ai plus besoin de la publier : quelqu'un d'autre a quelque chose de bien plus gros dans ses tiroirs.", requires: ['lucie_source'] },
     ],
     confront: {
@@ -127,13 +127,13 @@ module.exports = {
 
   ines: {
     name: 'Inès Calvet', role: 'suspect', age: 34, job: 'Archiviste en chef', from: 2, hue: 150,
-    bio: "Entrée à AEGIS en février 2024 comme archiviste, devenue archiviste en chef en quinze mois. Discrète, remarquablement efficace, toujours disponible pour aider une équipe en difficulté. C'est elle qui vous donne accès aux archives. Personne ne sait grand-chose de sa vie privée.",
+    bio: "Entrée à SKELLY en février 2024 comme archiviste, devenue archiviste en chef en quinze mois. Discrète, remarquablement efficace, toujours disponible pour aider une équipe en difficulté. C'est elle qui vous donne accès aux archives. Personne ne sait grand-chose de sa vie privée.",
     relations: "Aime bien le garde Lemoine (café du soir). Aide régulièrement Théo Brandt. Respectée par Adrien Morel, qui lui fait confiance pour les dossiers sensibles.",
     schedule: "Nuit du 11 au 12 mars : badge de sortie à 19h10. Dit être rentrée chez elle, seule.",
     motives: "Aucun motif apparent.",
     secret: "ZERO. De son vrai nom Anaïs Vidal, unique survivante d'Helios-7, relogée sous une identité protégée par le programme CHRYSALIDE.",
     questions: [
-      { id: 'q1', ch: 2, q: "Depuis quand travaillez-vous à AEGIS ?", a: "Depuis février 2024. Avant, j'étais dans l'archivage privé, à Valence. Je suis ravie de pouvoir vous aider sur ce dossier." },
+      { id: 'q1', ch: 2, q: "Depuis quand travaillez-vous à SKELLY ?", a: "Depuis février 2024. Avant, j'étais dans l'archivage privé, à Valence. Je suis ravie de pouvoir vous aider sur ce dossier." },
       { id: 'q2', ch: 2, q: 'Comment fonctionne le registre des hachages ?', a: "Chaque document est signé à l'archivage. Si le hachage actuel diffère de l'original, c'est que le fichier a été altéré depuis. Je peux vous sortir le registre complet." },
       { id: 'q3', ch: 2, q: "Que savez-vous d'Helios-7 ?", a: "Un centre de données. Un incident, avant mon arrivée. Je n'ai accès qu'aux archives administratives, pas aux dossiers techniques." },
       { id: 'q4', ch: 3, q: 'Où étiez-vous la nuit du 11 au 12 mars ?', a: "Chez moi, après mon départ à 19h10. Seule, malheureusement. J'avais un mal de tête, je me suis couchée tôt." },

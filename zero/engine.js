@@ -113,6 +113,11 @@ module.exports = function attachZero(io, opts = {}) {
     });
     g.players.forEach((p) => prog(g, p.id));
     sys(g, `━━ CHAPITRE ${ch.id} · ${ch.title} ━━`);
+    if (g.ch === 0) {
+      sys(g, "👋 Bienvenue à SKELLY. Ce premier chapitre est une INITIATION : indices gratuits, aucune pénalité. Prenez votre temps.");
+      sys(g, "Pour commencer : ouvrez la salle « Dossiers » et lisez votre document privé. Puis partagez-le avec l'équipe et discutez ici.");
+      sys(g, "Le panneau « Votre mission » du tableau de bord vous indique à tout moment la prochaine étape.");
+    }
     g.players.forEach((p) => sys(g, `${p.name} : ${(map[p.id] || []).map((s) => specName(g, s)).join(' + ')}`));
   }
 
@@ -213,7 +218,7 @@ module.exports = function attachZero(io, opts = {}) {
       solvedBy: solved ? (byId(g, solved.by) || {}).name : null, hintsUsed: g.hintsUsed[pz.id] || 0,
       hints: (pz.hints || []).slice(0, g.hintsUsed[pz.id] || 0), attempts: g.attempts[pz.id] || 0,
       canSubmit: !solved && lockedBy.length === 0 && pz.type !== 'flag' && (hasSpec(g, p.id, pz.lead) || leadAbsent),
-      isLead: hasSpec(g, p.id, pz.lead), flag: pz.type === 'flag',
+      isLead: hasSpec(g, p.id, pz.lead), flag: pz.type === 'flag', help: pz.help || '',
     };
     if (pz.options) v.options = pz.options;
     if (pz.items) v.items = seededShuffle(pz.items, g.code + pz.id).map((x) => ({ ...x }));
@@ -284,7 +289,13 @@ module.exports = function attachZero(io, opts = {}) {
     out.chat = g.chat.slice(-160);
     out.board = g.board; out.timeline = g.timeline;
     out.notes = g.notes[p.id] || '';
-    out.term = { prompt: ch.terminal ? ch.terminal.prompt : '', motd: ch.terminal ? ch.terminal.motd : 'Aucun terminal disponible pour ce chapitre.', log: g.termLog[p.id] || [] };
+    const sug = ['help', 'ls'];
+    if (ch.terminal) {
+      Object.entries(ch.terminal.files).forEach(([n, f]) => { if (!f.deleted && !n.startsWith('.') && (!f.requiresFlag || g.flags[f.requiresFlag])) sug.push('cat ' + n); });
+      if (g.ch === 0) { sug.push('ls -a'); Object.entries(ch.terminal.files).forEach(([n, f]) => { if (f.deleted) sug.push('recover ' + n); }); Object.keys(ch.terminal.exec || {}).forEach((c) => sug.push(c)); }
+    }
+    out.tutorial = g.ch === 0;
+    out.term = { suggest: sug.slice(0, 12), prompt: ch.terminal ? ch.terminal.prompt : '', motd: ch.terminal ? ch.terminal.motd : 'Aucun terminal disponible pour ce chapitre.', log: g.termLog[p.id] || [] };
     out.debrief = g.chStatus === 'debrief' ? { text: ch.debrief, ready: Object.keys(g.ready), needed: actives(g).map((q) => q.id) } : null;
     if (ch.report) out.report = reportView(g, p);
     out.cryptoOps = Object.entries(Crypt.OPS).map(([id, o]) => ({ id, label: o.label, needs: o.needs }));
@@ -516,8 +527,9 @@ module.exports = function attachZero(io, opts = {}) {
       const pz = chOf(g).puzzles.find((x) => x.id === puzzleId); if (!pz) return fail('Énigme inconnue.');
       if (g.solved[pz.id]) return fail('Déjà résolue.'); if (!puzzleUnlocked(g, pz)) return fail('Énigme verrouillée.');
       const lvl = g.hintsUsed[pz.id] || 0; if (lvl >= 3) return fail('Plus d\'indice disponible.');
-      g.hintsUsed[pz.id] = lvl + 1; g.hintPenalty += HINT_COST[lvl];
-      sys(g, `🔦 ${p.name} demande l'indice ${lvl + 1} pour « ${pz.title} » (−${HINT_COST[lvl]} pts).`); commit(g);
+      const cost = g.ch === 0 ? 0 : HINT_COST[lvl];
+      g.hintsUsed[pz.id] = lvl + 1; g.hintPenalty += cost;
+      sys(g, `🔦 ${p.name} demande l'indice ${lvl + 1} pour « ${pz.title} » ${cost ? `(−${cost} pts)` : '(gratuit : chapitre d\'initiation)'}.`); commit(g);
     }));
     socket.on('zero:submit', guard(socket, (g, p, { puzzleId, answer }) => {
       if (g.phase !== 'playing' || g.chStatus !== 'active') return fail('Non disponible.');
@@ -535,9 +547,9 @@ module.exports = function attachZero(io, opts = {}) {
       else if (pz.type === 'order') ok = Array.isArray(answer) && JSON.stringify(answer) === JSON.stringify(pz.solution);
       if (ok) { solvePuzzle(g, pz, p.id); commit(g); checkChapter(g); return { ok: true, correct: true }; }
       g.attempts[pz.id] = (g.attempts[pz.id] || 0) + 1;
-      if (g.attempts[pz.id] > FREE_ATTEMPTS) { g.wrongPenalty += pz.penalty || 10; }
+      if (g.ch !== 0 && g.attempts[pz.id] > FREE_ATTEMPTS) { g.wrongPenalty += pz.penalty || 10; }
       commit(g);
-      return { ok: true, correct: false, message: g.attempts[pz.id] > FREE_ATTEMPTS ? `Réponse incorrecte (−${pz.penalty || 10} pts).` : `Réponse incorrecte. (${FREE_ATTEMPTS - g.attempts[pz.id] + 1} essai(s) sans pénalité)` };
+      return { ok: true, correct: false, message: g.ch === 0 ? 'Pas tout à fait. Aucune pénalité dans ce chapitre : relisez les pièces et réessayez.' : g.attempts[pz.id] > FREE_ATTEMPTS ? `Réponse incorrecte (−${pz.penalty || 10} pts).` : `Réponse incorrecte. (${Math.max(0, FREE_ATTEMPTS - g.attempts[pz.id] + 1)} essai(s) sans pénalité)` };
     }));
 
     // ---------- terminal & crypto

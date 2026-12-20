@@ -57,7 +57,7 @@ Objet : capteur d'ouverture de la porte de service B hors service.
 Priorité : basse. Statut : non traité.
 Impact : « l'ouverture de cette porte n'est plus journalisée ».` },
       { id: 'D24', title: "Relevé téléphonique — ligne directe direction, 14/11/2023", kind: 'log', owner: 0, body:
-`Journal du standard AEGIS (sauvegarde récupérée)
+`Journal du standard SKELLY (sauvegarde récupérée)
 14/11/2023 22:41:07 — ligne 0001 (poste direction, mobile de la Directrice H. Marchetti) → console technique siège (poste A. Morel). Durée : 2 min 13 s.
 Cette ligne a été effacée du registre officiel le 15/11/2023 à 03:02.` },
       { id: 'D44', title: 'Dernier message de ZERO (chiffré)', kind: 'log', owner: 2, body:
@@ -151,7 +151,7 @@ NOTE : l'état civil de Calvet a été enregistré en février 2024 sur présent
         penalty: 15 },
     ],
     terminal: {
-      prompt: 'aegis@enquete:~$', motd: 'Terminal — dossiers CHRYSALIDE et vidéo-surveillance. Tapez « help ».',
+      prompt: 'skelly@enquete:~$', motd: 'Terminal — dossiers CHRYSALIDE et vidéo-surveillance. Tapez « help ».',
       files: {
         'survivor.dat': { role: 0, text: "H7-017 — VIDAL Anaïs. Voir le dossier D46." },
         'cctv_index.txt': { text: "CAM-2F-03 (niveau 2), CAM-SB-01 (porte B). Voir D43, D25, D26." },
@@ -210,7 +210,7 @@ const report = {
       options: [{ id: 'vidal', label: 'Anaïs Vidal (matricule H7-017)' }, { id: 'roux', label: 'Camille Roux' }, { id: 'delorme', label: 'Sarah Delorme' }, { id: 'brandt', label: 'Léa Brandt' }, { id: 'unknown', label: "Impossible à établir" }],
       answer: 'vidal', key: ['F2_3', 'F5_4', 'D46'] },
     { id: 'q3', title: '3. Quel était son objectif ?', type: 'choice', pts: 10,
-      options: [{ id: 'destroy', label: "Détruire AEGIS et ses serveurs" }, { id: 'truth', label: "Faire éclater la vérité sur Helios-7 et obtenir justice pour les victimes" }, { id: 'sell', label: "Vendre des données classifiées" }, { id: 'revenge', label: "Se venger de Théo Brandt" }],
+      options: [{ id: 'destroy', label: "Détruire SKELLY et ses serveurs" }, { id: 'truth', label: "Faire éclater la vérité sur Helios-7 et obtenir justice pour les victimes" }, { id: 'sell', label: "Vendre des données classifiées" }, { id: 'revenge', label: "Se venger de Théo Brandt" }],
       answer: 'truth', key: ['D38', 'F2_3', 'D39'] },
     { id: 'q4', title: '4. Comment a-t-elle procédé ?', type: 'multi', pts: 15,
       options: [{ id: 'clone', label: "Clonage du badge de Théo Brandt" }, { id: 'ntp', label: "Falsification de l'horloge d'ARGOS-3 via un serveur de temps détourné" }, { id: 'doorB', label: "Retour discret dans le bâtiment par la porte de service B" }, { id: 'brute', label: "Attaque par force brute sur ARGOS-3" }, { id: 'bribe', label: "Corruption du garde de nuit" }],
@@ -249,7 +249,7 @@ const endings = {
       "Brandt sera finalement innocenté, des années plus tard. Vous, vous saurez qu'à un moment donné, vous avez choisi la solution la plus facile." ] },
   closed: { id: 'closed', title: 'FIN : DOSSIER CLASSÉ', tone: 'bad',
     text: [
-      "Votre rapport est trop confus pour être exploité. AEGIS le classe comme « non concluant » et rappelle son équipe.",
+      "Votre rapport est trop confus pour être exploité. SKELLY le classe comme « non concluant » et rappelle son équipe.",
       "ZERO continue. Dans soixante-douze heures, le protocole publie ce qu'il a, sans que personne ne soit prêt à l'accueillir.",
       "Il reste une enquête à reprendre. Et une porte de service à surveiller." ] },
 };

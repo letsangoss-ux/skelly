@@ -16,7 +16,7 @@ module.exports = [
   {
     id: 1, title: "L'INTRUSION", subtitle: 'Mars 2029 — Serveur ARGOS-3',
     intro: [
-      "12 mars 2029. 06h12. Dans les sous-sols d'AEGIS, une alarme silencieuse s'allume sur la console d'une opératrice de nuit.",
+      "12 mars 2029. 06h12. Dans les sous-sols de SKELLY, une alarme silencieuse s'allume sur la console d'une opératrice de nuit.",
       "Le serveur ARGOS-3, qui abrite les archives sensibles de l'agence, a été visité. Quatorze fichiers ont changé. Rien n'a été volé. Rien n'a été détruit. Et pourtant, certains fichiers semblent avoir été modifiés avant même d'exister.",
       "La Directrice Hélène Marchetti vous a réunis en urgence. Quatre enquêteurs, aucun nom officiel. « Trouvez qui se cache derrière ce pseudonyme : ZERO. Vite, et discrètement. »",
     ],
@@ -28,7 +28,7 @@ module.exports = [
     ],
     docs: [
       { id: 'D01', title: "Rapport d'alerte SIEM — ARGOS-3", kind: 'doc', owner: 'all', body:
-`AEGIS — CENTRE DE SUPERVISION — RAPPORT D'ALERTE N° 2029-0312-001
+`SKELLY — CENTRE DE SUPERVISION — RAPPORT D'ALERTE N° 2029-0312-001
 Classification : CONFIDENTIEL
 
 Système concerné : ARGOS-3 (division Archives, salle technique -1)
@@ -64,7 +64,7 @@ J'en ai déduit que l'horloge du serveur avance. Je n'ai pas cherché plus loin.
 Note du laboratoire : texte en capitales, aucune ponctuation. Chiffrement par décalage simple, vers l'avant.
 La clé n'est pas dans le fichier. Le laboratoire pense qu'elle correspond « au nombre de fichiers antidatés » trouvés par l'analyse numérique.` },
       { id: 'D05', title: 'Fiche technique : fuseaux horaires et ordonnancement', kind: 'doc', owner: 3, body:
-`AEGIS — DIRECTION TECHNIQUE — Fiche de rappel
+`SKELLY — DIRECTION TECHNIQUE — Fiche de rappel
 
 • Les serveurs (dont ARGOS-3) journalisent en UTC.
 • Le bâtiment (badges, accueil, consoles opérateurs) fonctionne en heure locale française.
@@ -92,6 +92,7 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
     ],
     puzzles: [
       { id: 'P1_1', title: 'Fichiers antidatés', lead: 0, type: 'multi',
+        help: "Comment faire : ouvrez le document « Registre de métadonnées » (D06, chez l'Analyste). Pour chaque ligne, comparez la date de CRÉATION et la date de MODIFICATION. Cochez les fichiers modifiés AVANT d'avoir été créés. L'Analyste valide, les autres vérifient avec lui dans la messagerie.",
         statement: "Le registre de métadonnées d'ARGOS-3 contient huit fichiers. Certains ont une date de modification… antérieure à leur création. Sélectionnez tous les fichiers falsifiés.",
         needs: "Registre de métadonnées (Analyste)",
         options: [
@@ -103,6 +104,7 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
         fact: "Trois fichiers antidatés (contrat_helios.pdf, liste_personnel.csv, registre_incident_h7.log) ont été créés la nuit de l'intrusion avec de fausses dates de modification de 2023-2024. Tous concernent Helios-7.",
         penalty: 15 },
       { id: 'P1_3', title: 'Première séquence de ZERO', lead: 2, type: 'text', after: ['P1_1'],
+        help: "Comment faire : le Cryptanalyste ouvre la salle « Cryptanalyse », choisit la méthode « César », colle le message du document D04 et saisit comme clé le nombre trouvé à l'énigme précédente, en mode « Déchiffrer ». Puis recopiez la phrase ici.",
         statement: "ZERO a laissé un message chiffré. Déchiffrez-le et saisissez la phrase complète (sans ponctuation).",
         needs: "Séquence interceptée (Cryptanalyste) · Clé : le nombre de fichiers antidatés (Analyste)",
         placeholder: 'Phrase déchiffrée',
@@ -111,6 +113,7 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
         fact: "Message de ZERO déchiffré : « L'horloge du serveur ment. Cherchez le décalage. » L'horloge d'ARGOS-3 est volontairement faussée.",
         penalty: 15 },
       { id: 'P1_2', title: "Ordre réel des événements", lead: 3, type: 'order', after: ['P1_3'],
+        help: "Comment faire : ramenez chaque heure à l'heure locale du bâtiment (fiche des fuseaux chez le Coordinateur, dérive d'horloge dans la déposition de l'Enquêteur). Puis classez avec les flèches ↑ ↓.",
         statement: "Remettez ces événements de la nuit du 11 au 12 mars dans leur ordre CHRONOLOGIQUE RÉEL. Attention : ils viennent de systèmes dont les horloges ne sont pas les mêmes.",
         needs: "Fuseaux horaires (Coordinateur) · Dérive de l'horloge (Enquêteur : déposition) · Message de ZERO (Cryptanalyste)",
         items: [
@@ -127,6 +130,7 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
         fact: "Chronologie rectifiée : la sauvegarde d'ARGOS-3 a eu lieu à 19h58 locales (avant l'arrivée de Brandt à 21h05). Les connexions malveillantes se situent à 02h35 et 02h53.",
         penalty: 20 },
       { id: 'P1_4', title: "Heure réelle de l'intrusion", lead: 1, type: 'text', after: ['P1_3'],
+        help: "Comment faire : même calcul que pour l'ordre des événements, mais pour une seule heure : l'heure du journal brut, moins la dérive du serveur, plus le décalage UTC → heure locale. Écrivez le résultat au format HH:MM.",
         statement: "À quelle heure LOCALE (heure du bâtiment, format HH:MM) a eu lieu la première connexion de « tbrandt » sur ARGOS-3 ?",
         needs: "Journal brut (Analyste) · Dérive (déposition, Enquêteur) · Fuseau (Coordinateur) · Message de ZERO (Cryptanalyste)",
         placeholder: 'HH:MM', accept: ['0235'], normalize: 'digits',
@@ -135,7 +139,7 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
         penalty: 15 },
     ],
     terminal: {
-      prompt: 'aegis@argos-3:~$', motd: "ARGOS-3 — accès d'investigation AEGIS. Tapez « help ».",
+      prompt: 'skelly@argos-3:~$', motd: "ARGOS-3 — accès d'investigation SKELLY. Tapez « help ».",
       files: {
         'auth.log': { text: "Voir le document D02 pour l'extrait. Dernières lignes :\n03:47:12 Accepted password for tbrandt from 10.3.7.7 (WS-ARCH-07)" },
         'zero.txt': { text: "Message de ZERO (voir document SEQ-ZERO-001). Le chiffrement est à décoder dans la salle Cryptanalyse." },
@@ -189,9 +193,9 @@ NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` }
     ],
     docs: [
       { id: 'D08', title: "Décret de création du centre Helios-7", kind: 'doc', owner: 'all', body:
-`RÉPUBLIQUE FRANÇAISE — AEGIS
+`RÉPUBLIQUE FRANÇAISE — SKELLY
 Décret interne n° 2021-044 : création du Centre de données HELIOS-7 (Grenoble).
-Directeur du site : Marc Delorme. Supervision technique : Adrien Morel (AEGIS). Ouverture : 14 septembre 2021.
+Directeur du site : Marc Delorme. Supervision technique : Adrien Morel (SKELLY). Ouverture : 14 septembre 2021.
 Mission : hébergement sécurisé de données sensibles de l'agence.
 Capacité : 4 techniciens de nuit en permanence (matricules H7-014 à H7-017).` },
       { id: 'D09', title: "Registre officiel d'incident Helios-7 (extrait)", kind: 'doc', owner: 1, body:
@@ -242,7 +246,7 @@ G · Planning projets 2021-24   55f1e8a2            55f1e8a2` },
    ${MSG2}
 
 Indication manuscrite : « Chiffrement polyalphabétique à mot-clé. Le mot-clé est le nom du lieu cité par les trois fichiers antidatés. »` },
-      { id: 'D17', title: 'Planning des projets AEGIS 2021-2024', kind: 'doc', owner: 'all', body:
+      { id: 'D17', title: 'Planning des projets SKELLY 2021-2024', kind: 'doc', owner: 'all', body:
 `PROJETS (extrait déclassifié)
 • HELIOS-7 : centre de données.
 • CHRYSALIDE : projet à habilitation niveau 5 — « protection des identités ». Détails classifiés.
@@ -252,7 +256,7 @@ Indication manuscrite : « Chiffrement polyalphabétique à mot-clé. Le mot-cl�
 a · Ouverture d'Helios-7 : « 09/14/21 » (format américain : mois/jour/année)
 b · Démarrage de CHRYSALIDE : « 2022-W03 » (semaine ISO n° 3 de 2022, lundi de cette semaine)
 c · Alerte sécurité de Delorme : « jour 118 de 2023 » (numérotation à partir du 1er janvier)
-d · Audit AEGIS sur Helios : « 05/06/23 » (format français : jour/mois/année)
+d · Audit SKELLY sur Helios : « 05/06/23 » (format français : jour/mois/année)
 e · Incident Helios-7 : « 14/11/2023 » (format français)
 f · Effacement des 4 matricules : « 2023-11-15 03:00 » (format ISO)` },
       { id: 'D19', title: "Signatures d'ORPHÉE — métadonnées", kind: 'log', owner: 0, body:
@@ -260,7 +264,7 @@ f · Effacement des 4 matricules : « 2023-11-15 03:00 » (format ISO)` },
   S1 — 14/11/2023 à 23:31 — terminal SIEGE-PARIS-04
   S2 — 15/11/2023 à 03:00 — terminal SIEGE-PARIS-04
   S3 — 20/11/2023 à 14:00 — terminal SIEGE-PARIS-04
-SIEGE-PARIS-04 est un terminal du siège d'AEGIS, à Paris. Aucune signature depuis un autre site.
+SIEGE-PARIS-04 est un terminal du siège de SKELLY, à Paris. Aucune signature depuis un autre site.
 Les habilitations CHRYSALIDE niveau 5 appartenaient à quatre personnes : H. Marchetti, A. Morel, M. Delorme, V. Roche.` },
       { id: 'D20', title: "Agendas et présences — novembre 2023", kind: 'doc', owner: 1, body:
 `• M. Delorme : sur place à Helios-7 (Grenoble) du 13 au 16 novembre, badge d'entrée/sortie continu.
@@ -271,7 +275,7 @@ Les habilitations CHRYSALIDE niveau 5 appartenaient à quatre personnes : H. Mar
 • Retour à Paris : 19/11. Présente au siège le 20/11.
 (Source : service des déplacements.)` },
       { id: 'D22', title: "Agenda d'Adrien Morel — novembre 2023", kind: 'doc', owner: 2, body:
-`• A. Morel : au siège d'AEGIS (Paris) les 14, 15 et 20 novembre 2023, journées complètes.
+`• A. Morel : au siège de SKELLY (Paris) les 14, 15 et 20 novembre 2023, journées complètes.
 • Note : « disponible en astreinte, nuit du 14 au 15 : suivi de l'audit Helios depuis le siège ».
 (Source : agenda partagé du siège.)` },
     ],
@@ -289,7 +293,7 @@ Les habilitations CHRYSALIDE niveau 5 appartenaient à quatre personnes : H. Mar
         needs: "Fiches de dates (document partagé)",
         items: [
           { id: 'a', label: "a · Ouverture d'Helios-7 (« 09/14/21 »)" }, { id: 'b', label: "b · Démarrage de CHRYSALIDE (« 2022-W03 »)" },
-          { id: 'c', label: "c · Alerte sécurité de Delorme (« jour 118 de 2023 »)" }, { id: 'd', label: "d · Audit AEGIS sur Helios (« 05/06/23 »)" },
+          { id: 'c', label: "c · Alerte sécurité de Delorme (« jour 118 de 2023 »)" }, { id: 'd', label: "d · Audit SKELLY sur Helios (« 05/06/23 »)" },
           { id: 'e', label: "e · Incident Helios-7 (« 14/11/2023 »)" }, { id: 'f', label: "f · Effacement des 4 matricules (« 2023-11-15 03:00 »)" } ],
         solution: ['a', 'b', 'c', 'd', 'e', 'f'],
         verify: { dates: { a: '2021-09-14', b: '2022-01-17', c: '2023-04-28', d: '2023-06-05', e: '2023-11-14', f: '2023-11-15' } },
@@ -313,7 +317,7 @@ Les habilitations CHRYSALIDE niveau 5 appartenaient à quatre personnes : H. Mar
         penalty: 20 },
     ],
     terminal: {
-      prompt: 'aegis@archives:~$', motd: "Terminal des archives d'AEGIS. Tapez « help ».",
+      prompt: 'skelly@archives:~$', motd: "Terminal des archives de SKELLY. Tapez « help ».",
       files: {
         'index_archives.txt': { text: "Index : D08 décret Helios-7 · D09 registre incident · D11 liste personnel · D12 hachages · D17 projets." },
         'chrysalide.dat': { role: 0, text: "Programme CHRYSALIDE — niveau 5. Fonctions : (1) protection d'identité ; (2) effacement ciblé de dossiers dans les bases ; (3) attribution de nouvelle identité. Dernier lot exécuté : 15/11/2023 03:00." },
@@ -336,8 +340,8 @@ Les habilitations CHRYSALIDE niveau 5 appartenaient à quatre personnes : H. Mar
       default: 'secret',
       effects: {
         report: { score: -80, text: "Votre rapport arrive sur le bureau de la Directrice, qui vous remercie… un peu trop vite. Elle sait désormais exactement ce que vous savez.", flag: 'told_marchetti' },
-        secret: { score: 80, text: "Vous gardez l'affaire pour vous. Une prudence salutaire : vous ignorez encore qui, au sein d'AEGIS, a intérêt à tout enterrer." },
-        press: { score: -100, text: "La fuite provoque un scandale prématuré. AEGIS verrouille ses archives et vous perdez l'accès à plusieurs dossiers.", flag: 'leaked' },
+        secret: { score: 80, text: "Vous gardez l'affaire pour vous. Une prudence salutaire : vous ignorez encore qui, au sein de SKELLY, a intérêt à tout enterrer." },
+        press: { score: -100, text: "La fuite provoque un scandale prématuré. SKELLY verrouille ses archives et vous perdez l'accès à plusieurs dossiers.", flag: 'leaked' },
       },
     },
     debrief: [

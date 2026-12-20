@@ -173,7 +173,7 @@ async function finishReport(bots, answersOverride = {}, evMode = 'all') {
     const an = bots4.find((b) => b.has(0)); const t2 = await an.emit('zero:term', { cmd: 'recover .sys_trace' }); ok(/D07/.test(t2.out), 'recover réussi par l\'analyste');
     await sleep(100); ok(an.state.docs.find((d) => d.id === 'D07' && !d.locked), 'D07 remis à l\'analyste'); ok(!(na.state.docs.find((d) => d.id === 'D07')), 'D07 invisible pour les autres');
     // indices
-    const h = await bots4[0].emit('zero:hint', { puzzleId: 'P1_1' }); ok(h.ok, 'indice 1'); await sleep(100); ok(bots4[1].state.puzzles[0].hints.length === 1 && bots4[0].state.score < 1000, 'indice visible et score réduit');
+    const h = await bots4[0].emit('zero:hint', { puzzleId: 'P1_1' }); ok(h.ok, 'indice 1'); await sleep(100); ok(bots4[1].state.puzzles[0].hints.length === 1 && bots4[0].state.score === 1000, 'indice visible et gratuit au chapitre d\'initiation');
     // hypothèse trop courte
     const sh = await bots4[0].emit('zero:hypo', { text: 'court' }); ok(!sh.ok, 'hypothèse courte refusée');
   }

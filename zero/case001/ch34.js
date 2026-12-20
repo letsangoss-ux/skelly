@@ -15,7 +15,7 @@ module.exports = [
   {
     id: 3, title: 'LES SUSPECTS', subtitle: 'Interrogatoires — Cinq personnes, un seul ZERO',
     intro: [
-      "Cinq noms reviennent dans l'enquête : l'ingénieur dont les identifiants ont servi à l'intrusion, l'ancien directeur d'Helios-7, le directeur technique d'AEGIS, une journaliste qui connaît trop de choses, et l'archiviste qui vous a ouvert toutes les portes.",
+      "Cinq noms reviennent dans l'enquête : l'ingénieur dont les identifiants ont servi à l'intrusion, l'ancien directeur d'Helios-7, le directeur technique de SKELLY, une journaliste qui connaît trop de choses, et l'archiviste qui vous a ouvert toutes les portes.",
       "Chacun ment, par peur, par habitude ou par stratégie. À vous de séparer le mensonge du silence, les alibis des excuses.",
       "Ouvrez la salle des suspects. Interrogez. Confrontez. Les contradictions sont vos armes.",
     ],
@@ -36,10 +36,10 @@ module.exports = [
 06:50   T. BRANDT        Accueil principal       SORTIE
 (Aucune autre entrée ni sortie de personnel enregistrée sur la période.)` },
       { id: 'D15', title: "Contrat de maintenance du service de temps (copie papier scannée)", kind: 'doc', owner: 3, body:
-`CONTRAT N° AEGIS-INFRA-2022-117 — Maintenance du service de temps hérité (NTP) pour le matériel Helios
+`CONTRAT N° SKELLY-INFRA-2022-117 — Maintenance du service de temps hérité (NTP) pour le matériel Helios
 
 Prestataire : DELORME CONSEIL — Marc Delorme, gérant
-Client : AEGIS — Direction technique
+Client : SKELLY — Direction technique
 Périmètre : serveurs hérités du centre Helios-7 migrés vers ARGOS-3, dont la synchronisation d'horloge est assurée par ntp.delorme-conseil.eu
 Durée : 2022-2029, renouvelé tacitement
 
@@ -54,7 +54,7 @@ ${THEO_HEX}
 
 (Utilisez l'outil Hexadécimal de la salle Cryptanalyse pour le lire.)` },
       { id: 'D28', title: "Journal VPN d'Adrien Morel", kind: 'log', owner: 0, body:
-`VPN-AEGIS — Utilisateur amorel
+`VPN-SKELLY — Utilisateur amorel
 Session ouverte à 00:52, fermée à 03:09 (heure locale).
 Visioconférence « Singapour — comité Asie » : active de 01:00 à 03:05, deux participants distants identifiés, flux vidéo continu (Singapour confirme).` },
       { id: 'D29', title: "Enregistrement radio — émission en direct de Lucie Fabre", kind: 'log', owner: 1, body:
@@ -76,7 +76,7 @@ Indications du laboratoire : texte en capitales, sans ponctuation ni espaces. Le
 
 « Je suis ARIANE. Je donne des informations à Lucie parce que je ne supporte plus de me taire.
 Le 14 novembre 2023, j'ai vu mon équipe de nuit — quatre techniciens, quatre gamins — enfermée dans ma salle serveurs. J'ai essayé de rouvrir les portes à la main. Je n'ai pas pu. Trois sont morts.
-Une seule a réussi à sortir. Je ne dirai pas qui. AEGIS m'a fait signer un accord pour que je me taise, en échange d'une indemnité.
+Une seule a réussi à sortir. Je ne dirai pas qui. SKELLY m'a fait signer un accord pour que je me taise, en échange d'une indemnité.
 Je n'ai pas piraté ARGOS-3. Mais j'ai donné à quelqu'un l'accès au service de temps hérité d'Helios. Quelqu'un qui méritait de savoir. »` },
       { id: 'D33', title: "Procès-verbal d'audition prolongée — M. Delorme", kind: 'doc', owner: 'unlock', body:
 `PV — garde à vue de Marc Delorme (confidentiel équipe)
@@ -105,7 +105,7 @@ Vous trouverez le protocole sur ARGOS-3, dans une partition que seul un code en 
         options: [
           { id: 'S1', label: "S1 · T. Brandt : « J'ai quitté le bâtiment vers 23h00. »" },
           { id: 'S2', label: "S2 · T. Brandt : « Je ne suis jamais descendu au niveau -1. »" },
-          { id: 'S3', label: "S3 · M. Delorme : « Je n'ai plus aucun lien avec AEGIS. »" },
+          { id: 'S3', label: "S3 · M. Delorme : « Je n'ai plus aucun lien avec SKELLY. »" },
           { id: 'S4', label: "S4 · M. Delorme : « J'étais à Lyon la nuit du 11 au 12 mars. »" },
           { id: 'S5', label: "S5 · A. Morel : « J'étais en visioconférence jusqu'à 3h du matin. »" },
           { id: 'S6', label: "S6 · L. Fabre : « Je n'ai jamais publié sur Helios-7. »" },
@@ -113,17 +113,17 @@ Vous trouverez le protocole sur ARGOS-3, dans une partition que seul un code en 
           { id: 'S8', label: "S8 · L. Fabre : « Je ne connais pas Marc Delorme. »" } ],
         solution: ['S1', 'S2', 'S3', 'S6', 'S8'],
         hints: ["Confrontez chaque déclaration à un document : badges, contrat, blog, SMS, alibis.", "Trois personnes ont des déclarations vraies : Delorme (Lyon), Morel (visio) et Calvet (le badge de sortie à 19h10 existe bien).", "Les contradictions : S1, S2, S3, S6 et S8."],
-        fact: "Contradictions établies : Brandt a menti sur ses horaires et sur le niveau -1 ; Delorme sur ses liens avec AEGIS (contrat NTP) ; Fabre sur Helios-7 et sur Delorme.",
+        fact: "Contradictions établies : Brandt a menti sur ses horaires et sur le niveau -1 ; Delorme sur ses liens avec SKELLY (contrat NTP) ; Fabre sur Helios-7 et sur Delorme.",
         penalty: 20 },
       { id: 'P3_4', title: 'Un aveu partiel', lead: 1, type: 'flag', flag: 'marc_cracked',
         statement: "Confrontez Marc Delorme à une preuve PARTAGÉE de l'équipe (dans la salle des suspects, bouton « Confronter ») pour le faire revenir sur ses dénégations.",
         needs: "Une preuve partagée sur la table : contrat NTP (D15) ou message déchiffré (fait établi)",
-        hints: ["Delorme nie tout lien avec AEGIS. Quel document prouve le contraire ?", "Partagez d'abord le document concerné avec l'équipe, puis confrontez-le avec.", "Confrontez Marc Delorme au contrat de maintenance NTP (D15), ou au fait établi sur ARIANE."],
+        hints: ["Delorme nie tout lien avec SKELLY. Quel document prouve le contraire ?", "Partagez d'abord le document concerné avec l'équipe, puis confrontez-le avec.", "Confrontez Marc Delorme au contrat de maintenance NTP (D15), ou au fait établi sur ARIANE."],
         fact: "Marc Delorme reconnaît être ARIANE et avoir fourni à un tiers l'accès au service de temps d'Helios, mais nie être ZERO.",
         penalty: 10 },
     ],
     terminal: {
-      prompt: 'aegis@enquete:~$', motd: "Terminal d'enquête — comptes et réseaux. Tapez « help ».",
+      prompt: 'skelly@enquete:~$', motd: "Terminal d'enquête — comptes et réseaux. Tapez « help ».",
       files: {
         'wifi_guest.log': { text: "Réseau invité du bâtiment : aucun appareil connecté entre 22h00 et 06h00." },
         'ws07_users.txt': { role: 0, text: "WS-ARCH-07 : comptes locaux : archiviste, invite, tbrandt (copié depuis SOC)." },
@@ -224,10 +224,10 @@ La PARTIE C du code est le numéro du badge de l'intrus (4 chiffres).` },
 
 Je suis celle qu'on a effacée. Ou celui. Peu importe.
 Quatre personnes travaillaient de nuit dans une salle fermée à clé de l'extérieur. Trois ne sont jamais sorties. La quatrième est devenue un dossier, puis un nom d'emprunt, puis une employée modèle.
-AEGIS a déclaré une panne. J'ai la preuve que c'était un choix.
+SKELLY a déclaré une panne. J'ai la preuve que c'était un choix.
 
 PROTOCOLE ZERO : tous les 24 h, je confirme ma présence. Si je me tais plus de 72 h — arrestation, silence, ou pire — les journaux d'arrêt d'Helios-7 partent chez quarante rédactions.
-Je ne cherche pas à détruire AEGIS. Je cherche à ce que quelqu'un, enfin, réponde.
+Je ne cherche pas à détruire SKELLY. Je cherche à ce que quelqu'un, enfin, réponde.
 — ZERO` },
       { id: 'D39', title: "Journaux d'arrêt d'Helios-7 (Archive Zéro)", kind: 'log', owner: 'unlock', body:
 `# helios_shutdown.log — 14/11/2023
@@ -242,7 +242,7 @@ Je ne cherche pas à détruire AEGIS. Je cherche à ce que quelqu'un, enfin, ré
 `# /etc/ntp.conf (ARGOS-3)
 server ntp.delorme-conseil.eu iburst prefer
 # dernière synchronisation : 10/03/2029 22:00 UTC — décalage appliqué : +132 minutes
-# NOTE : ce serveur de temps n'est plus contrôlé par AEGIS depuis 2024.` },
+# NOTE : ce serveur de temps n'est plus contrôlé par SKELLY depuis 2024.` },
     ],
     puzzles: [
       { id: 'P4_1', title: 'Le manifeste', lead: 2, type: 'text',
@@ -278,14 +278,14 @@ server ntp.delorme-conseil.eu iburst prefer
         fact: "La partition ZERO est ouverte. Elle contient le message de ZERO et l'Archive Zéro.", penalty: 10 },
     ],
     terminal: {
-      prompt: 'aegis@argos-3:~$', motd: 'ARGOS-3 — partition /zero verrouillée tant que le code n\'est pas saisi.',
+      prompt: 'skelly@argos-3:~$', motd: 'ARGOS-3 — partition /zero verrouillée tant que le code n\'est pas saisi.',
       files: {
         'zero/README': { requiresFlag: 'partition_open', reveals: ['D38'], text: "(message de ZERO — voir le document D38)" },
         'zero/helios_shutdown.log': { requiresFlag: 'partition_open', role: 0, reveals: ['D39'], text: "(journaux d'arrêt — voir le document D39)" },
         'ntp.conf': { role: 0, reveals: ['D40'], text: "(configuration NTP — voir le document D40)" },
       },
       exec: {
-        'ntpq -p': { role: 0, out: "server ntp.delorme-conseil.eu — dernier décalage appliqué : +132 minutes. Ce serveur n'est plus sous contrôle AEGIS.", reveals: ['D40'] },
+        'ntpq -p': { role: 0, out: "server ntp.delorme-conseil.eu — dernier décalage appliqué : +132 minutes. Ce serveur n'est plus sous contrôle SKELLY.", reveals: ['D40'] },
       },
     },
     decision: {
