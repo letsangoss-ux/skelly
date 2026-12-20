@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>La Team Skelly — Édition Noël</title>
+<meta name="theme-color" content="#08131C">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/noel.css">
+<script src="/js/noel.js" defer></script>
+</head>
+<body>
+
+  <!-- ÉTAPE 1 : je rejoins ou j'anime -->
+  <div id="screen-role" class="screen">
+    <div class="home-wrap">
+      <header class="home-header">
+        <div class="logo-mark home-logo">S</div>
+        <div class="eyebrow">Édition Noël</div>
+        <h1 class="title-xl home-title">La Team Skelly</h1>
+        <p class="home-tagline">Skelly, skelly, skeleton. GO !</p>
+        <div class="noel-chip" id="noel-chip" hidden></div>
+      </header>
+
+      <a class="zero-feature" href="/zero.html" aria-label="Jouer à PROJECT ZERO">
+        <span class="zf-badge">★ Le jeu phare du site</span>
+        <span class="zf-title">PROJECT <b>ZERO</b></span>
+        <span class="zf-sub">Classified Investigation Unit</span>
+        <span class="zf-text">Une enquête coopérative à 3 ou 4 : cybercrime, cryptographie, interrogatoires, trahisons. Chacun détient une partie de la vérité.</span>
+        <span class="zf-meta"><i>6 chapitres</i><i>22 énigmes</i><i>60–120 min</i></span>
+        <span class="zf-cta">Ouvrir le dossier →</span>
+      </a>
+
+      <div class="home-role-choice">
+        <button class="home-btn-primary home-btn-big" id="btn-role-player">Rejoindre une partie</button>
+        <button class="home-btn-link" id="btn-role-host">Je suis l'animateur →</button>
+      </div>
+
+      <footer class="home-footer">
+        <span>Joyeuses fêtes ✦</span>
+        <a href="/admin.html">Administration →</a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 2 : quel jeu ? -->
+  <div id="screen-games" class="screen hidden">
+    <div class="home-wrap">
+      <header class="home-header">
+        <div class="eyebrow" id="games-eyebrow">Choisis ton jeu</div>
+        <h1 class="title-xl home-title" style="font-size:2.1rem;">Au programme</h1>
+      </header>
+
+      <a class="zero-feature zf-compact" href="/zero.html" aria-label="Jouer à PROJECT ZERO">
+        <span class="zf-badge">★ Le jeu phare du site</span>
+        <span class="zf-title">PROJECT <b>ZERO</b></span>
+        <span class="zf-sub">Classified Investigation Unit</span>
+        <span class="zf-text">Une enquête coopérative à 3 ou 4 : cybercrime, cryptographie, interrogatoires, trahisons. Chacun détient une partie de la vérité.</span>
+        <span class="zf-meta"><i>6 chapitres</i><i>22 énigmes</i><i>60–120 min</i></span>
+        <span class="zf-cta">Ouvrir le dossier →</span>
+      </a>
+
+      <nav class="home-game-list" id="game-list" aria-label="Choix du jeu">
+        <a class="home-game-row" data-player="/player.html" data-host="/host.html">
+          <span class="home-game-num">🎁</span>
+          <span class="home-game-label">Quiz</span>
+          <span class="home-game-arrow">→</span>
+        </a>
+        <a class="home-game-row" data-player="/impostor-player.html" data-host="/impostor-host.html">
+          <span class="home-game-num">🎅</span>
+          <span class="home-game-label">Imposteur</span>
+          <span class="home-game-arrow">→</span>
+        </a>
+        <a class="home-game-row" data-player="/resiliance-player.html" data-host="/resiliance-host.html">
+          <span class="home-game-num">⛄</span>
+          <span class="home-game-label">Le jeu des problèmes</span>
+          <span class="home-game-arrow">→</span>
+        </a>
+        <a class="home-game-row" data-player="/truth-player.html" data-host="/truth-host.html">
+          <span class="home-game-num">🔔</span>
+          <span class="home-game-label">Vrai du faux</span>
+          <span class="home-game-arrow">→</span>
+        </a>
+        <a class="home-game-row" data-player="/draw-player.html" data-host="/draw-host.html">
+          <span class="home-game-num">✏️</span>
+          <span class="home-game-label">Skelly's Drawing</span>
+          <span class="home-game-arrow">→</span>
+        </a>
+      </nav>
+
+      <footer class="home-footer">
+        <button class="home-back-link" id="btn-back-role">← Retour</button>
+        <a href="/admin.html">Administration →</a>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const screenRole = document.getElementById('screen-role');
+    const screenGames = document.getElementById('screen-games');
+    const gamesEyebrow = document.getElementById('games-eyebrow');
+    let role = 'player';
+
+    function goToGames(chosenRole) {
+      role = chosenRole;
+      gamesEyebrow.textContent = chosenRole === 'host' ? "Choisis ton jeu — animateur" : 'Choisis ton jeu';
+      screenRole.classList.add('hidden');
+      screenGames.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-role-player').addEventListener('click', () => goToGames('player'));
+    document.getElementById('btn-role-host').addEventListener('click', () => goToGames('host'));
+    document.getElementById('btn-back-role').addEventListener('click', () => {
+      screenGames.classList.add('hidden');
+      screenRole.classList.remove('hidden');
+    });
+
+    document.querySelectorAll('.home-game-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        window.location.href = role === 'host' ? row.dataset.host : row.dataset.player;
+      });
+    });
+  </script>
+</body>
+</html>
