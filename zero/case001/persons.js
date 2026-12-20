@@ -9,6 +9,7 @@
 // ============================================================
 module.exports = {
   perrin: {
+    photo: 'perrin',
     name: 'Gaëlle Perrin', role: 'witness', age: 39, job: 'Opératrice SOC de nuit', from: 1, hue: 200,
     bio: "Opératrice de nuit au centre de supervision de SKELLY depuis 2022. Sérieuse, factuelle, peu bavarde. C'est elle qui a reçu l'alerte sur sa console le matin du 12 mars.",
     relations: 'Collègue de Théo Brandt (même plateau). Aucun lien connu avec Helios-7.',
@@ -25,6 +26,7 @@ module.exports = {
   },
 
   lemoine: {
+    photo: 'lemoine',
     name: 'Bastien Lemoine', role: 'witness', age: 52, job: 'Agent de sécurité (garde de nuit)', from: 5, hue: 30,
     bio: "Garde de nuit à l'accueil de SKELLY depuis neuf ans. Ancien militaire, rigide sur les procédures. Dormeur occasionnel, fumeur discret.",
     relations: "Connaît tout le personnel. Cordial avec Inès Calvet, qui lui ramène du café.",
@@ -41,6 +43,7 @@ module.exports = {
   },
 
   theo: {
+    photo: 'brandt',
     name: 'Théo Brandt', role: 'suspect', age: 27, job: 'Ingénieur sécurité (SOC)', from: 3, hue: 215,
     bio: "Brillant, impulsif, passé par un lycée technique puis une école d'ingénieurs. Recruté chez SKELLY en 2026. A été écarté d'une promotion au profit d'un collègue plus ancien et l'a très mal vécu. Ses identifiants servent à l'intrusion.",
     relations: "Supérieur direct : Adrien Morel, dont il critique ouvertement les méthodes. Ami de Gaëlle Perrin.",
@@ -62,6 +65,7 @@ module.exports = {
   },
 
   marc: {
+    photo: 'delorme',
     name: 'Marc Delorme', role: 'suspect', age: 58, job: 'Consultant — ancien directeur du site Helios-7', from: 3, hue: 20,
     bio: "Directeur du centre de données Helios-7 de 2021 à 2024. Écarté après « l'incident » de 2023, indemnisé contre une clause de silence. Dirige aujourd'hui une petite société de conseil, Delorme Conseil. Ne dort plus depuis des années.",
     relations: 'Ancien collègue d’Adrien Morel. Connu pour avoir été proche de son équipe technique de nuit à Helios-7.',
@@ -85,6 +89,7 @@ module.exports = {
   },
 
   adrien: {
+    photo: 'morel',
     name: 'Adrien Morel', role: 'suspect', age: 45, job: "Directeur technique de SKELLY", from: 3, hue: 0,
     bio: "Directeur technique de SKELLY. Ancien ingénieur militaire, méthodique et froid. Supervisait Helios-7 pour l'agence. Totalement loyal envers la Directrice Marchetti — et jamais en retard sur un dossier sensible.",
     relations: "Supérieur de Théo Brandt. Ancien supérieur de Marc Delorme sur le dossier Helios. Très proche de la Directrice.",
@@ -100,11 +105,13 @@ module.exports = {
     ],
     confront: {
       F2_4: { a: "Vous avez trouvé une signature, bravo. Vous avez trouvé une signature sur un document dont vous ignorez le contexte. Je n'en dirai pas plus sans avocat.", sets: ['morel_stonewall'] },
+      D50: { a: "Cet audit... Oui, j'ai reporté cette recommandation. Le budget, m'a-t-on dit. Personne ne pensait que le protocole serait un jour activé avec des gens dedans. Personne." },
       D24: { a: "...Cette conversation avait été effacée. Qui... Très bien. Oui. Elle m'a appelé à 22h41. Elle a dit « faites le nécessaire pour que rien ne sorte ». Je n'ai pas compris qu'elle parlait de verrouiller les issues. Si, j'ai compris. Je l'ai fait quand même.", sets: ['morel_cracked'] },
     },
   },
 
   lucie: {
+    photo: 'fabre',
     name: 'Lucie Fabre', role: 'suspect', age: 31, job: "Journaliste d'investigation indépendante", from: 3, hue: 330,
     bio: "Journaliste indépendante spécialisée dans les marchés publics et les scandales d'État. A publié en 2024 un article sur Helios-7 intitulé « La panne qui cache tout ». Gauchère, directe, tenace. Elle refuse de nommer ses sources.",
     relations: "Source anonyme (« ARIANE ») qui lui parle d'Helios-7. Aucun lien professionnel avec SKELLY.",
@@ -126,6 +133,7 @@ module.exports = {
   },
 
   ines: {
+    photo: 'calvet',
     name: 'Inès Calvet', role: 'suspect', age: 34, job: 'Archiviste en chef', from: 2, hue: 150,
     bio: "Entrée à SKELLY en février 2024 comme archiviste, devenue archiviste en chef en quinze mois. Discrète, remarquablement efficace, toujours disponible pour aider une équipe en difficulté. C'est elle qui vous donne accès aux archives. Personne ne sait grand-chose de sa vie privée.",
     relations: "Aime bien le garde Lemoine (café du soir). Aide régulièrement Théo Brandt. Respectée par Adrien Morel, qui lui fait confiance pour les dossiers sensibles.",

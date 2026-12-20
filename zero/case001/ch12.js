@@ -19,6 +19,7 @@ module.exports = [
       "12 mars 2029. 06h12. Dans les sous-sols de SKELLY, une alarme silencieuse s'allume sur la console d'une opératrice de nuit.",
       "Le serveur ARGOS-3, qui abrite les archives sensibles de l'agence, a été visité. Quatorze fichiers ont changé. Rien n'a été volé. Rien n'a été détruit. Et pourtant, certains fichiers semblent avoir été modifiés avant même d'exister.",
       "La Directrice Hélène Marchetti vous a réunis en urgence. Quatre enquêteurs, aucun nom officiel. « Trouvez qui se cache derrière ce pseudonyme : ZERO. Vite, et discrètement. »",
+      "Votre première piste sera l'heure. Dans cette affaire, chaque minute compte : l'heure exacte de l'intrusion désignera, ou innocentera, un suspect.",
     ],
     objectives: [
       "Comprendre quels fichiers ont été falsifiés",
@@ -33,7 +34,7 @@ Classification : CONFIDENTIEL
 
 Système concerné : ARGOS-3 (division Archives, salle technique -1)
 Alerte levée : 12/03/2029, console opérateur à 06h12 (heure locale CET)
-Nature : modification non autorisée de 14 fichiers sensibles
+Nature : modification non autorisée de 14 fichiers sensibles (dont 8 dans /srv/archives : voir le registre de métadonnées)
 Compte utilisé : tbrandt (ingénieur sécurité)
 Poste source : WS-ARCH-07
 Observation de l'analyste : « anomalies d'horodatage importantes ; l'horloge d'ARGOS-3 semble ne pas être fiable ».
@@ -89,6 +90,23 @@ emplacement  : salle d'archives, niveau -1 (poste en libre accès)
 dernière session : tbrandt — ouverte à distance depuis la console locale
 périphérique : lecteur USB « CLONE-RFID » connecté le 02/03/2029 à 22h14
 NOTE : un lecteur de badges RFID n'a rien à faire dans une salle d'archives.` },
+      { id: 'D51', title: 'Ordre de mission — Affaire 001', kind: 'mail', owner: 'all', body:
+`De : Hélène Marchetti, Directrice de SKELLY
+À : Cellule d'investigation (accès provisoire)
+Objet : ORDRE DE MISSION — Affaire 001
+Date : 12/03/2029, 07h02
+
+Vous n'existez pas officiellement. C'est voulu.
+
+Depuis 06h12, les archives d'ARGOS-3 ont été visitées par un intrus qui signe « ZERO ». Il n'a rien volé. Il a laissé des dates impossibles et un message.
+
+Je ne peux pas confier cette affaire à mes services : la fuite vient peut-être de l'intérieur.
+
+Votre mission : établir comment il est entré, quand, avec quels moyens, et qui est ZERO. Vous me remettrez un rapport écrit, signé par chacun de vous. Ne procédez à aucune arrestation sans me prévenir.
+
+Tout ce que vous trouverez est confidentiel. Ne le partagez avec personne en dehors de cette cellule.
+
+— H. Marchetti` },
     ],
     puzzles: [
       { id: 'P1_1', title: 'Fichiers antidatés', lead: 0, type: 'multi',

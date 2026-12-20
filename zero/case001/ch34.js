@@ -82,6 +82,17 @@ Je n'ai pas piraté ARGOS-3. Mais j'ai donné à quelqu'un l'accès au service d
 `PV — garde à vue de Marc Delorme (confidentiel équipe)
 « Il existe un « protocole » : un mécanisme automatique. Si ZERO ne se manifeste pas régulièrement, il envoie tout. Les journaux d'arrêt d'Helios, les noms, tout. Il reste moins de 72 heures avant la première publication.
 Vous trouverez le protocole sur ARGOS-3, dans une partition que seul un code en plusieurs parties ouvre. »` },
+      { id: 'D52', title: 'Note de la Directrice — priorité Brandt', kind: 'mail', owner: 'all', body:
+`De : Hélène Marchetti, Directrice de SKELLY
+À : Cellule d'investigation
+Objet : Avancement — priorité Brandt
+Date : 14/03/2029, 18h40
+
+J'ai lu votre point d'étape. Les identifiants de Théo Brandt sont l'élément le plus solide à ce stade. Je veux qu'il soit entendu sans délai.
+
+Ne vous dispersez pas sur Helios-7 : c'est un dossier clos, sans rapport avec cette intrusion.
+
+— H. M.` },
     ],
     puzzles: [
       { id: 'P3_3', title: "L'identité de « ARIANE »", lead: 2, type: 'text',
@@ -243,6 +254,15 @@ Je ne cherche pas à détruire SKELLY. Je cherche à ce que quelqu'un, enfin, r�
 server ntp.delorme-conseil.eu iburst prefer
 # dernière synchronisation : 10/03/2029 22:00 UTC — décalage appliqué : +132 minutes
 # NOTE : ce serveur de temps n'est plus contrôlé par SKELLY depuis 2024.` },
+      { id: 'D53', title: 'Message de la Directrice — partition ZERO', kind: 'mail', owner: 'all', body:
+`De : Hélène Marchetti, Directrice de SKELLY
+À : Cellule d'investigation
+Objet : Partition ZERO — accès à me transmettre
+Date : 16/03/2029, 09h15
+
+Dès que vous aurez le code de la partition, transmettez-le-moi directement, à moi seule. Ne le communiquez ni à Adrien Morel ni à la direction technique.
+
+— H. M.` },
     ],
     puzzles: [
       { id: 'P4_1', title: 'Le manifeste', lead: 2, type: 'text',
@@ -298,7 +318,7 @@ server ntp.delorme-conseil.eu iburst prefer
       ],
       default: 'secure',
       effects: {
-        disable: { score: -150, text: "Vous désactivez tout. Les journaux d'arrêt disparaissent : sans eux, l'enquête perd sa pièce maîtresse.", flag: 'archive_lost', removeEvidence: ['D39'] },
+        disable: { score: -150, text: "Vous désactivez tout. Les journaux d'arrêt disparaissent de la partition : ZERO en gardait une copie ailleurs, mais vous perdez l'original, et sans lui l'enquête perd sa pièce maîtresse.", flag: 'archive_lost', removeEvidence: ['D39'] },
         secure: { score: 120, text: "Vous sécurisez une copie complète de l'Archive Zéro et laissez le protocole tourner. La preuve est désormais entre vos mains.", reveals: ['D39'] },
         report: { score: -100, text: "La Directrice prend l'information avec un calme étrange. Quelques heures plus tard, elle vous demande « de lui livrer ZERO ». Vous commencez à vous poser des questions.", flag: 'told_marchetti' },
       },

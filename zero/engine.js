@@ -246,14 +246,14 @@ module.exports = function attachZero(io, opts = {}) {
     const cs = csOf(g), ch = chOf(g), map = roleMap(g);
     const out = {
       code: g.code, phase: g.phase, me: p.id, meName: p.name,
-      meta: { title: cs.title, subtitle: cs.subtitle, caseTitle: cs.caseTitle, specs: cs.specs, chapterCount: cs.chapters.length, chapterTitles: cs.chapters.map((c) => ({ id: c.id, title: c.title })) },
+      meta: { title: cs.title, subtitle: cs.subtitle, caseTitle: cs.caseTitle, specs: cs.specs, chapterCount: cs.chapters.length, chapterTitles: cs.chapters.map((c) => ({ id: c.id, title: c.title })), photos: Object.fromEntries(Object.entries(cs.persons).map(([k, v]) => [k, v.photo || k])) },
       players: g.players.map((q) => ({ id: q.id, name: q.name, avatar: q.avatar || '', connected: q.connected, absent: !!q.absent, seat: q.seat, host: q.id === g.players[0].id, roles: map[q.id] || [] })),
       limits: { min: MIN_PLAYERS, max: MAX_PLAYERS },
     };
     if (g.phase === 'lobby') return out;
 
     const score = 1000 + Object.values(g.decisions).reduce((s, d) => s + d.score, 0) - g.hintPenalty - g.wrongPenalty;
-    out.ch = { index: g.ch, id: ch.id, title: ch.title, subtitle: ch.subtitle, intro: ch.intro, objectives: ch.objectives, status: g.chStatus, isReport: !!ch.report };
+    out.ch = { index: g.ch, id: ch.id, title: ch.title, subtitle: ch.subtitle, intro: ch.intro.concat((cs.consequences || []).filter((c) => c.ch === ch.id && g.flags[c.flag]).map((c) => c.text)), objectives: ch.objectives, status: g.chStatus, isReport: !!ch.report };
     out.score = score;
     out.myRoles = map[p.id] || [];
     out.progress = g.players.map((q) => { const pr = prog(g, q.id); return { id: q.id, examined: pr.examined.length, spec: pr.spec, hyp: pr.hyp, voted: pr.voted, solved: pr.solved }; });

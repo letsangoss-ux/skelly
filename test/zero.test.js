@@ -133,6 +133,9 @@ async function finishReport(bots, answersOverride = {}, evMode = 'all') {
 }
 
 (async () => {
+  console.log('▶ Photos des suspects');
+  { const persons = cs.persons; for (const [id, pr] of Object.entries(persons)) { ok(!!pr.photo, 'photo définie pour ' + id); ok(fs.existsSync(path.join(__dirname, '..', 'public', 'images', 'zero', 'suspects', pr.photo + '.jpg')), 'fichier photo présent : ' + pr.photo + '.jpg'); }
+    ok(fs.existsSync(path.join(__dirname, '..', 'public', 'images', 'zero', 'suspects', '_default.jpg')), 'image de secours présente'); }
   console.log('▶ Cohérence du scénario');
   const errs = checkCase(cs); ok(errs.length === 0, 'scénario : ' + errs.join(' | '));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zero-')); let srv = await boot(dir, { graceMs: 1200, tickMs: 200 });

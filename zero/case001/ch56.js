@@ -61,7 +61,7 @@ Impact : « l'ouverture de cette porte n'est plus journalisée ».` },
 14/11/2023 22:41:07 — ligne 0001 (poste direction, mobile de la Directrice H. Marchetti) → console technique siège (poste A. Morel). Durée : 2 min 13 s.
 Cette ligne a été effacée du registre officiel le 15/11/2023 à 03:02.` },
       { id: 'D44', title: 'Dernier message de ZERO (chiffré)', kind: 'log', owner: 2, body:
-`Fichier trouvé dans la partition ZERO, dossier « pour_ceux_qui_chercheront » :
+`Fichier retrouvé (copie conservée par ZERO hors d'ARGOS-3), dossier « pour_ceux_qui_chercheront » :
 
    ${M5}
 
@@ -90,6 +90,15 @@ NOTE : l'état civil de Calvet a été enregistré en février 2024 sur présent
 • 23:40 : température anormale détectée dans la salle serveurs (purge thermique).
 • 00:05 : une issue d'entretien est forcée de l'INTÉRIEUR par une personne qui s'évacue seule.
 • 00:14 : arrivée des secours sur site. Trois corps retrouvés devant la porte principale, verrouillée de l'extérieur.` },
+      { id: 'D50', title: 'Audit de sécurité Helios-7 — version originale restaurée', kind: 'doc', owner: 2, body:
+`AUDIT DE SÉCURITÉ HELIOS-7 — version originale (sauvegarde du 05/06/2023)
+Rédigé après l'alerte du directeur de site, M. Delorme (28/04/2023).
+
+Constat n° 4 : le protocole de confinement automatique (LOCKDOWN_FORCE) verrouille toutes les issues de la salle serveurs. Aucun déverrouillage manuel depuis l'intérieur n'est prévu. En cas d'activation avec du personnel présent, le risque est MORTEL.
+Recommandation : prévoir une issue d'évacuation indépendante.
+Statut : « reportée » (décision de la direction technique, A. Morel).
+
+Note de l'archiviste : la version numérique de cet audit (document E) a été retouchée le 12/03/2029 à 08h40 depuis le compte « amorel » : le constat n° 4 y a été supprimé.` },
     ],
     puzzles: [
       { id: 'P5_1', title: 'Le badge qui se dédouble', lead: 0, type: 'multi',
@@ -223,10 +232,10 @@ const report = {
       answer: 'fire', key: ['F2_4', 'F5_5', 'D10', 'D24', 'D49'] },
     { id: 'q8', title: "8. Qui a ordonné la dissimulation ? (question complémentaire)", type: 'choice', pts: 15,
       options: [{ id: 'marchetti', label: 'Hélène Marchetti (Directrice)' }, { id: 'morel', label: 'Adrien Morel' }, { id: 'delorme', label: 'Marc Delorme' }, { id: 'roche', label: 'Victor Roche' }, { id: 'nobody', label: 'Personne : simple accident' }],
-      answer: 'marchetti', key: ['D24', 'F5_3', 'F5_5', 'D21', 'D39'] },
+      answer: 'marchetti', key: ['D24', 'F5_3', 'F5_5', 'D21', 'D39', 'D50'] },
     { id: 'q9', title: "9. Quel est le rôle d'Adrien Morel ? (question complémentaire)", type: 'choice', pts: 5,
       options: [{ id: 'exec', label: "Exécutant du verrouillage (ORPHÉE), sur ordre" }, { id: 'brain', label: "Cerveau de toute l'opération" }, { id: 'witness', label: "Simple témoin" }, { id: 'victim', label: "Victime" }],
-      answer: 'exec', key: ['F2_4', 'D19', 'D24'] },
+      answer: 'exec', key: ['F2_4', 'D19', 'D24', 'D50'] },
   ],
 };
 

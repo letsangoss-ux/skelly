@@ -75,7 +75,7 @@
       const tm = document.querySelector('.term'); if (tm) tm.scrollTop = tm.scrollHeight;
       const b2 = document.querySelector('.bw'); if (b2 && bsl) { b2.scrollLeft = bsl[0]; b2.scrollTop = bsl[1]; }
       if (room === 'board') bindBoard();
-      cinematic(); resultOverlay();
+      cinematic(); debriefCinematic(); resultOverlay();
     }
     restoreFocus(f);
   }
@@ -261,18 +261,10 @@
   let homeMode = 'menu';
 
   // ---------- portraits dessinés (photos d'identité de dossier)
-  const TR = { theo: { skin: '#d8b08e', hair: '#2a1f17', st: 'short', shirt: '#33425c' }, marc: { skin: '#cfa686', hair: '#9a9a9a', st: 'short', gl: 1, shirt: '#4a3d30' }, adrien: { skin: '#d6b190', hair: '#181818', st: 'slick', shirt: '#1c232e', tie: 1 }, lucie: { skin: '#e0bb9c', hair: '#5b3a22', st: 'long', shirt: '#6b3340' }, ines: { skin: '#c79b7c', hair: '#17110e', st: 'bob', shirt: '#2d5a5f' }, perrin: { skin: '#dcb797', hair: '#6a4a2a', st: 'bun', shirt: '#3a4660' }, lemoine: { skin: '#cfa383', hair: '#777', st: 'cap', shirt: '#222a34' } };
+  // Les photos viennent de /images/zero/suspects/<fichier>.jpg (voir le README de ce dossier). Repli automatique si absente.
   function portrait(id) {
-    const t = TR[id] || TR.theo; let back = '', top = '';
-    if (t.st === 'long') back = `<path d="M26 40Q24 14 50 13Q76 14 74 40L76 80L24 80Z" fill="${t.hair}"/>`;
-    if (t.st === 'bob') back = `<path d="M27 40Q25 15 50 14Q75 15 73 40L72 64L28 64Z" fill="${t.hair}"/>`;
-    if (t.st === 'short') top = `<path d="M32 40Q31 17 50 17Q69 17 68 40Q64 29 50 28Q36 29 32 40Z" fill="${t.hair}"/>`;
-    if (t.st === 'slick') top = `<path d="M32 41Q30 16 52 16Q70 17 68 41Q66 28 48 27Q38 29 32 41Z" fill="${t.hair}"/><path d="M40 20Q50 24 62 22" stroke="#444" stroke-width=".8" fill="none"/>`;
-    if (t.st === 'long' || t.st === 'bob') top = `<path d="M32 40Q31 17 50 16Q69 17 68 40Q66 27 52 26Q38 27 32 40Z" fill="${t.hair}"/>`;
-    if (t.st === 'bun') top = `<path d="M32 40Q31 18 50 18Q69 18 68 40Q64 29 50 28Q36 29 32 40Z" fill="${t.hair}"/><circle cx="50" cy="14" r="7" fill="${t.hair}"/>`;
-    if (t.st === 'cap') top = `<path d="M30 33Q30 14 50 14Q70 14 70 33Z" fill="#1c2330"/><rect x="28" y="31" width="44" height="5" rx="2" fill="#141b26"/>`;
-    const gl = t.gl ? '<g fill="none" stroke="#1b1b1b" stroke-width="1.4"><rect x="38" y="38" width="10" height="7" rx="2"/><rect x="52" y="38" width="10" height="7" rx="2"/><path d="M48 41h4"/></g>' : '';
-    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pb${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a8696"/><stop offset="1" stop-color="#2c333e"/></linearGradient><radialGradient id="pv${id}" cx=".5" cy=".42" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs><rect width="100" height="100" fill="url(#pb${id})"/>${back}<path d="M6 100Q10 74 38 70L62 70Q90 74 94 100Z" fill="${t.shirt}"/>${t.tie ? '<path d="M48 70L52 70L54 88L50 92L46 88Z" fill="#8a2a30"/>' : ''}<rect x="43" y="58" width="14" height="16" fill="${t.skin}" style="filter:brightness(.82)"/><ellipse cx="50" cy="42" rx="17" ry="21" fill="${t.skin}"/><ellipse cx="33" cy="44" rx="3" ry="5" fill="${t.skin}"/><ellipse cx="67" cy="44" rx="3" ry="5" fill="${t.skin}"/>${top}<circle cx="43" cy="42" r="1.5" fill="#1a1a1a"/><circle cx="57" cy="42" r="1.5" fill="#1a1a1a"/><path d="M39 37Q43 35 47 37M53 37Q57 35 61 37" stroke="#2a2018" stroke-width="1.1" fill="none"/>${gl}<path d="M44 54Q50 57 56 54" stroke="#6a3b32" stroke-width="1.3" fill="none"/><rect width="100" height="100" fill="url(#pv${id})"/></svg>`;
+    const f = (S && S.meta.photos && S.meta.photos[id]) || id;
+    return `<img src="/images/zero/suspects/${esc(f)}.jpg" alt="" loading="lazy" draggable="false" onerror="this.onerror=null;this.src='/images/zero/suspects/_default.jpg'">`;
   }
   function zeroPortrait() {
     return '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="zb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b323d"/><stop offset="1" stop-color="#0a0d13"/></linearGradient></defs><rect width="100" height="100" fill="url(#zb)"/><path d="M14 100Q10 48 50 16Q90 48 86 100Z" fill="#0a0c11" stroke="#1d2633" stroke-width="1.2"/><ellipse cx="50" cy="50" rx="19" ry="24" fill="#020304"/><text x="50" y="62" fill="#e6ecf5" font-size="30" font-family="Rajdhani,sans-serif" font-weight="700" text-anchor="middle">?</text></svg>';
@@ -370,7 +362,7 @@
   function gameHTML() {
     const my = specOf(S.myRoles[0]), nx = nextRoom(); const rooms = { dash: roomDash, docs: roomDocs, sus: roomSus, term: roomTerm, crypto: roomCrypto, time: roomTime, board: roomBoard, chat: roomChat, notes: roomNotes, brief: roomBrief };
     const nav = ROOMS.map(([id, ico, lab]) => `<button class="${room === id ? 'on' : ''} ${nx === id && room !== id ? 'next' : ''}" data-room="${id}">${ic(ico)}<span class="t">${lab}</span>${id === 'chat' && room !== 'chat' && unread() ? `<span class="badge">${unread()}</span>` : ''}${id === 'brief' && S.decision && S.decision.open && !S.decision.voted.includes(S.me) && S.ch.status === 'active' ? '<span class="badge">!</span>' : ''}</button>`).join('');
-    return `<div class="game">${topBar()}<div class="nav"><div class="role" style="border-color:${my.color}55"><small>Votre spécialité</small><div class="rn" style="color:${my.color}">${ic(SPEC_ICON[S.myRoles[0]])}${esc(myRolesTxt())}</div></div>${nav}
+    return `<div class="game">${topBar()}<div class="nav"><div class="role" style="border-color:${my.color}55"><small>Votre spécialité</small><div class="rn" style="color:${my.color}">${ic(SPEC_ICON[S.myRoles[0]])}<span>${S.myRoles.map((r) => esc(specOf(r).short)).join('<br>+ ')}</span></div></div>${nav}
       <div class="sky">${SKY}</div><div class="agency">${EMBLEM}<div>SKELLY<small>SECURITY</small></div></div></div>
       <div class="main">${helpBanner(room)}${rooms[room]()}</div></div>`;
   }
@@ -454,7 +446,7 @@
     let view = `<div class="dv"><div class="lockbox">${ic('folder')}<div>Aucun document pour le moment.</div></div></div>`;
     if (d) {
       if (d.locked) view = `<div class="dv" style="display:flex"><div class="lockbox" style="flex:1">${ic('lock')}<b>Document confidentiel</b><div>Détenu par <b>${esc(d.holderName || '?')}</b>${d.ownerSpec !== null ? ' (' + esc(specOf(d.ownerSpec).short) + ')' : ''}.<br>Demandez-lui de le partager dans la messagerie.</div></div></div>`;
-      else view = `<div class="dv ${d.kind === 'log' || d.kind === 'table' ? 'lg' : ''}"><div class="cls">${d.shared ? 'DOSSIER COMMUN' : 'CONFIDENTIEL'}</div><h3>${esc(d.title)}</h3><span class="chip">${esc(d.id)} · chapitre ${d.ch}</span>${d.scene ? photoSVG(d.scene) : ''}<pre>${esc(d.body)}</pre>${d.mine && !d.shared ? `<div style="margin-top:16px"><button class="btn red sm" data-share="${d.id}">Partager avec l'équipe</button><span class="chip" style="margin-left:10px">Les autres ne le voient pas tant que vous ne le partagez pas.</span></div>` : ''}</div>`;
+      else view = `${docHTML(d)}${d.mine && !d.shared ? `<div style="margin-top:16px"><button class="btn red sm" data-share="${d.id}">Partager avec l'équipe</button><span class="chip" style="margin-left:10px">Les autres ne le voient pas tant que vous ne le partagez pas.</span></div>` : ''}</div>`;
     }
     return `<div class="room-h"><h2>Dossiers confidentiels</h2><p>${docs.length} document(s)</p></div><div class="docs"><div class="dl">${list}</div>${view}</div>`;
   }
@@ -522,10 +514,55 @@
     card.querySelectorAll('[data-t]').forEach((b) => b.onclick = () => { const a = b.dataset.t; if (a === 'skip') return tourClose(); tourI += a === 'next' ? 1 : -1; tourShow(); });
   }
 
+  // ---------- documents : un gabarit par type de pièce
+  function docHTML(d) {
+    const stamp = `<div class="cls">${d.shared ? 'DOSSIER COMMUN' : 'CONFIDENTIEL'}</div>`;
+    if (d.kind === 'log' || d.kind === 'table') return `<div class="dv lg">${stamp}<h3>${esc(d.title)}</h3><span class="chip">${esc(d.id)} · chapitre ${d.ch}</span><pre>${esc(d.body)}</pre>`;
+    if (d.kind === 'mail') {
+      const i = d.body.indexOf('\n\n'), head = d.body.slice(0, i).split('\n').map((l) => { const m = l.match(/^([^:]+?)\s*:\s*(.*)$/); return m ? `<div class="mh"><b>${esc(m[1])}</b><span>${esc(m[2])}</span></div>` : ''; }).join('');
+      return `<div class="dv mail">${stamp}<div class="mbar"><i></i><i></i><i></i><span>SKELLY SECURE-NET · messagerie interne · ${esc(d.id)}</span></div><div class="mheads">${head}</div><pre>${esc(d.body.slice(i + 2))}</pre>`;
+    }
+    if (d.kind === 'photo') return `<div class="dv rep">${stamp}<h3>${esc(d.title)}</h3><div class="ref">Pièce photographique · ${esc(d.id)} · chapitre ${d.ch}</div>${d.scene ? photoSVG(d.scene) : ''}<pre>${esc(d.body)}</pre>`;
+    return `<div class="dv rep">${stamp}<div class="lh"><span>SKELLY</span><small>Agence de protection des infrastructures numériques sensibles</small></div><h3>${esc(d.title)}</h3><div class="ref">Réf. ${esc(d.id)} · chapitre ${d.ch}</div><pre>${esc(d.body)}</pre>`;
+  }
+
+  // ---------- prologue : présentation de SKELLY et de la mission (première partie seulement)
+  let prologueOpen = false;
+  function showPrologue(done) {
+    prologueOpen = true; let i = 0; const my = specOf(S.myRoles[0]);
+    const line = (t, k) => `<p style="animation-delay:${k * 0.55}s;font-family:var(--mono);font-size:14.5px;color:#9fd6ba;margin-bottom:8px">${esc(t)}</p>`;
+    const steps = [
+      { k: 'TRANSMISSION 1 / 6', t: 'Authentification', h: () => ['> Connexion au réseau sécurisé SKELLY SECURE-NET…', `> Vérification de l'équipe : ${S.players.length} identités non référencées`, '> Habilitation provisoire : NIVEAU 3 — Cellule d\'investigation', '> Aucune trace de cette session ne sera conservée hors de cette cellule.', '> Accès accordé. Bienvenue, enquêteur.'].map(line).join('') },
+      { k: 'TRANSMISSION 2 / 6', t: "Dossier d'accueil — l'agence SKELLY", h: () => `<p>SKELLY est une agence de renseignement chargée de <b>protéger les infrastructures numériques sensibles de l'État</b> : centres de données, serveurs d'archives, systèmes critiques.</p><div class="grid2" style="margin:14px 0"><div class="box"><div class="chip">DIVISION INFRASTRUCTURES</div><p style="font-size:14px;margin:6px 0 0">Construit et surveille les sites : le centre de données <b>HELIOS-7</b> (Grenoble), les serveurs d'archives <b>ARGOS</b>.</p></div><div class="box"><div class="chip">DIVISION PROTECTION</div><p style="font-size:14px;margin:6px 0 0">Programmes à habilitation restreinte. Vous n'en connaîtrez que ce que votre niveau permet.</p></div></div><p>À sa tête : la <b>Directrice Hélène Marchetti</b>, fondatrice et garante de l'agence.</p>` },
+      { k: 'TRANSMISSION 3 / 6', t: 'Message de la Directrice', h: () => `<p style="font-size:18px;line-height:1.8">« Bonjour. Je suis Hélène Marchetti. Vous ne me connaissez pas, et vous n'existez pas officiellement : c'est ce qui vous rend utiles.</p><p style="font-size:18px;line-height:1.8">Cette nuit, quelqu'un est entré dans <b>ARGOS-3</b>, le serveur qui conserve nos archives les plus sensibles. Il signe <b>ZERO</b>.</p><p style="font-size:18px;line-height:1.8">Je ne peux pas confier cette enquête à mes équipes : la fuite vient peut-être de l'intérieur. Je la confie à vous quatre. »</p>` },
+      { k: 'TRANSMISSION 4 / 6', t: "L'événement déclencheur : 06h12", h: () => `<pre class="out" style="color:#9fd6ba">ARGOS-3 — ALERTE SIEM — 12/03/2029, 06h12 (console opérateur)
+Nature     : modification non autorisée de 14 fichiers sensibles
+Compte     : tbrandt (ingénieur sécurité)
+Poste      : WS-ARCH-07 (salle d'archives, niveau -1)
+Vol        : aucune donnée exfiltrée
+Observation: certains fichiers semblent avoir été modifiés avant d'exister.</pre><p>Rien n'a été volé. Rien n'a été détruit. Mais quelqu'un a pris soin de laisser des traces impossibles, et un pseudonyme : <b>ZERO</b>.</p>` },
+      { k: 'TRANSMISSION 5 / 6', t: 'Ordre de mission', h: () => `<div class="box"><p><b>Objectif :</b> établir comment ZERO est entré, quand, avec quels moyens, qui il est, et pourquoi.</p><p style="margin-top:8px"><b>Règles de la cellule :</b></p><div class="blk">Chacun détient des pièces PRIVÉES : partagez-les, elles ne se devinent pas.</div><div class="blk">Votre rapport final est signé par chacun de vous.</div><div class="blk">Aucune arrestation sans prévenir la Directrice.</div><p style="margin-top:8px"><b>Première affectation :</b> le serveur <b>ARGOS-3</b>.</p></div>` },
+      { k: 'TRANSMISSION 6 / 6', t: 'Votre affectation', h: () => `<div class="box" style="border-color:${my.color}77"><div class="chip">VOTRE SPÉCIALITÉ POUR CE CHAPITRE</div><div style="font:700 26px var(--head);color:${my.color};letter-spacing:.05em;margin:4px 0">${S.myRoles.map((r) => esc(specOf(r).name)).join(' + ')}</div><div style="color:var(--dim)">${esc(my.desc)}</div></div><p style="margin-top:14px;color:var(--dim)">Vos spécialités <b>changeront à chaque chapitre</b> : vous les découvrirez toutes. Personne ne détient seul la vérité.</p>` },
+    ];
+    const el = document.createElement('div'); el.className = 'cin';
+    const draw = () => { const st = steps[i]; el.innerHTML = `<div class="in" style="width:min(760px,100%)"><div class="k">${st.k} · SKELLY SECURE-NET</div><h1 style="font-size:40px">${esc(st.t)}</h1><div class="pro">${st.h()}</div><div class="row" style="margin-top:24px;justify-content:space-between"><button class="btn ghost sm" data-p="skip">Passer l'introduction</button><div class="row">${i > 0 ? '<button class="btn sm" data-p="prev">← Précédent</button>' : ''}<button class="btn red" data-p="next">${i === steps.length - 1 ? 'Ouvrir le dossier →' : 'Continuer →'}</button></div></div></div>`;
+      el.querySelectorAll('.pro p,.pro .box,.pro pre').forEach((n, k) => { if (!n.style.animationDelay) n.style.animationDelay = (0.15 + k * 0.5) + 's'; n.style.opacity = 0; n.style.animation = `fadeUp .8s ${0.15 + k * 0.5}s forwards`; });
+      el.querySelectorAll('[data-p]').forEach((b) => b.onclick = () => { const a = b.dataset.p; if (a === 'skip' || (a === 'next' && i === steps.length - 1)) { el.remove(); prologueOpen = false; localStorage.setItem('zero_pro_' + S.code, '1'); return done(); } i += a === 'next' ? 1 : -1; draw(); }); };
+    document.body.appendChild(el); draw();
+  }
+  function debriefCinematic() {
+    if (!S || !S.debrief || document.querySelector('.cin')) return;
+    const key = 'zero_deb_' + S.code + '_' + S.ch.id; if (localStorage.getItem(key)) return; localStorage.setItem(key, '1');
+    const el = document.createElement('div'); el.className = 'cin';
+    el.innerHTML = `<div class="in"><div class="k">CHAPITRE ${S.ch.id} TERMINÉ</div><h1 style="font-size:42px">${esc(S.ch.title)}</h1><h2>Ce que l'enquête vient de révéler</h2>${S.debrief.text.map((t, i) => `<p style="animation-delay:${0.5 + i * 1.3}s">${esc(t)}</p>`).join('')}<div style="margin-top:20px;opacity:0;animation:fadeUp .8s ${0.6 + S.debrief.text.length * 1.3}s forwards"><button class="btn red" id="deb-go">Continuer →</button></div></div>`;
+    document.body.appendChild(el); document.getElementById('deb-go').onclick = () => { el.remove(); room = 'brief'; render(); };
+  }
+
   // ---------- cinématique, fin de partie
   function cinematic() {
     if (!S || S.phase !== 'playing' || S.ch.status === 'finished') return;
     const key = S.code + '_' + S.ch.id; if (localStorage.getItem('zero_cin_' + key) || document.querySelector('.cin') || lastAnim === key) return;
+    if (S.ch.id === 1 && !localStorage.getItem('zero_pro_' + S.code)) { if (!prologueOpen) showPrologue(() => cinematic()); return; }
     lastAnim = key;
     const el = document.createElement('div'); el.className = 'cin'; const my = specOf(S.myRoles[0]);
     el.innerHTML = `<div class="in"><div class="k">CHAPITRE ${S.ch.id} / ${S.meta.chapterCount}</div><h1>${esc(S.ch.title)}</h1><h2>${esc(S.ch.subtitle)}</h2>${S.ch.intro.map((t, i) => `<p style="animation-delay:${0.5 + i * 1.2}s">${esc(t)}</p>`).join('')}<div style="margin-top:22px;opacity:0;animation:fadeUp .8s ${0.7 + S.ch.intro.length * 1.2}s forwards"><div class="box" style="margin-bottom:16px;border-color:${my.color}66"><div class="chip">VOTRE SPÉCIALITÉ CE CHAPITRE</div><div style="font:700 22px var(--head);color:${my.color};letter-spacing:.05em;margin:4px 0">${esc(myRolesTxt())}</div><div style="color:var(--dim);font-size:13.5px">${esc(my.desc)}</div></div><button class="btn red" id="cin-go">Ouvrir le dossier →</button></div></div>`;

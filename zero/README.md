@@ -13,6 +13,8 @@ Page : `/zero.html` · mis en vedette sur l'accueil (`index.html`).
 | `zero/check-case.js` | Vérifie la cohérence du scénario (recalcule chaque solution indépendamment) |
 | `public/zero.html`, `public/css/zero.css`, `public/js/zero.js` | Interface |
 | `test/zero.test.js` | Tests automatisés (`npm run test:zero`) |
+| `public/images/zero/suspects/` | **Photos des personnages** (placeholders à remplacer, voir son README) |
+| `zero/docs/AUDIT_ET_CONCEPTION.md` | Audit de l'existant et plan de refonte par lots |
 | `data/zero-saves/` | Sauvegardes des parties (JSON, 1 fichier par partie) |
 
 ## Lancer
