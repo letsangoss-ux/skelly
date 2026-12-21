@@ -417,13 +417,11 @@
   function chip() {
     var c = document.getElementById('noel-chip');
     if (!c) return;
-    var d = new Date(), m = d.getMonth(), day = d.getDate(), txt = '';
-    if (m === 11 && day < 24) { var n = 25 - day; txt = '🎄 Plus que ' + n + ' jour' + (n > 1 ? 's' : '') + ' avant Noël'; }
-    else if (m === 11 && day === 24) txt = '🎁 Ce soir, c’est le réveillon !';
-    else if (m === 11 && day === 25) txt = '🎅 Joyeux Noël !';
-    else if (m === 11 && day < 31) { var r = 32 - day; txt = '🥂 Plus que ' + r + ' jour' + (r > 1 ? 's' : '') + ' avant la nouvelle année'; }
-    else if (m === 11 && day === 31) txt = '🥂 Ce soir, c’est la Saint-Sylvestre !';
-    else if (m === 0 && day <= 3) txt = '🎆 Bonne année !';
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    var fest = new Date(d.getFullYear(), 11, 25);
+    if (d > fest) fest.setFullYear(fest.getFullYear() + 1);
+    var n = Math.round((fest - d) / 864e5);
+    var txt = n ? '🎄 ' + n + ' jour' + (n > 1 ? 's' : '') + ' avant la Skelly Fest' : '🎉 C’est la Skelly Fest !';
     if (txt) { c.textContent = txt; c.hidden = false; }
   }
 
