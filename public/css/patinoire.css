@@ -1,0 +1,114 @@
+/* =========================================================
+   SKELLY — La patinoire (page d'accueil uniquement)
+   Se charge avec js/patinoire.js. Décor 100 % décoratif :
+   il vit dans #noel-scene, donc le bouton ❄ le coupe aussi.
+   Pour le retirer : enlever <link patinoire.css> et
+   <script patinoire.js> de index.html.
+   ========================================================= */
+
+/* ---------- LA GLACE ---------- */
+.pk-rink {
+  position: absolute;
+  left: -22%; right: -22%;
+  bottom: -16vh;
+  height: 46vh;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 22%, rgba(214, 240, 255, .30), transparent 70%),
+    linear-gradient(180deg, rgba(150, 205, 235, .24) 0%, rgba(70, 135, 175, .18) 55%, rgba(30, 80, 115, .20) 100%);
+  border: 1px solid rgba(225, 244, 255, .26);
+  box-shadow: 0 -8px 50px rgba(150, 215, 255, .16), inset 0 8px 28px rgba(255, 255, 255, .10);
+}
+.pk-rink::before {                       /* bourrelet de neige sur le bord */
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 7px solid rgba(238, 247, 253, .34);
+  filter: blur(1.6px);
+}
+.pk-rink svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- LES PATINEURS ---------- */
+#pk-layer { position: absolute; inset: 0; pointer-events: none; --u: 1; }
+
+.pk {
+  position: absolute;
+  left: 0;
+  bottom: var(--b);
+  will-change: transform;
+}
+.pk-r { animation: pkR var(--t) linear var(--d) infinite; }
+.pk-l { animation: pkL var(--t) linear var(--d) infinite; }
+@keyframes pkR { from { transform: translate3d(-220px, 0, 0); } to { transform: translate3d(calc(100vw + 220px), 0, 0); } }
+@keyframes pkL { from { transform: translate3d(calc(100vw + 220px), 0, 0); } to { transform: translate3d(-220px, 0, 0); } }
+
+.pk-in {
+  position: relative;
+  transform: scale(calc(var(--k) * var(--u)));
+  transform-origin: 50% 100%;
+}
+.pk-bob { animation: pkBob var(--bob, 1.6s) ease-in-out infinite alternate; }
+@keyframes pkBob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+
+.pk svg { display: block; overflow: visible; }
+.pk-body { position: relative; }
+.pk-l .pk-body.flip { transform: scaleX(-1); }
+
+.pk .sh {                                /* ombre sur la glace */
+  position: absolute;
+  bottom: -4px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(2, 14, 28, .42), transparent 70%);
+}
+
+/* têtes (placeholder = visage dessiné ; photo = <img> posée par-dessus) */
+.pk .hd {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f2d2b0;
+  box-shadow: 0 0 0 2.5px rgba(246, 241, 231, .92), 0 3px 8px rgba(0, 0, 0, .35);
+}
+.pk .hd svg, .pk .hd img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pk .hd img { object-fit: cover; }
+
+/* ----- animations propres à chaque personnage ----- */
+.sw   { transform-origin: 54px 118px; animation: pkSway 3.4s ease-in-out infinite alternate; }
+@keyframes pkSway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.scarf { transform-origin: 44px 40px; animation: pkScarf 1.1s ease-in-out infinite alternate; }
+@keyframes pkScarf { from { transform: rotate(-5deg) scaleX(1); } to { transform: rotate(6deg) scaleX(.9); } }
+
+.wob  { transform-origin: 50px 116px; animation: pkWob .55s ease-in-out infinite alternate; }
+@keyframes pkWob { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.armL { transform-origin: 42px 46px; animation: pkFlapL .42s ease-in-out infinite alternate; }
+.armR { transform-origin: 58px 46px; animation: pkFlapR .42s ease-in-out infinite alternate; }
+@keyframes pkFlapL { from { transform: rotate(-60deg); } to { transform: rotate(50deg); } }
+@keyframes pkFlapR { from { transform: rotate(60deg); }  to { transform: rotate(-50deg); } }
+.drop { animation: pkDrop 1.2s ease-in infinite; }
+.drop.d2 { animation-delay: -.6s; }
+@keyframes pkDrop { 0% { transform: translateY(-4px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.hd-shake { animation: pkShake .3s ease-in-out infinite alternate; }
+@keyframes pkShake { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+.shuf { transform-origin: 62px 116px; animation: pkShuf 1.5s ease-in-out infinite alternate; }
+@keyframes pkShuf { from { transform: rotate(-1.5deg); } to { transform: rotate(2.5deg); } }
+
+.rock { transform-origin: 80px 56px; animation: pkRock 2.2s ease-in-out infinite alternate; }
+@keyframes pkRock { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
+.wave { transform-origin: 104px 38px; animation: pkWave .6s ease-in-out infinite alternate; }
+@keyframes pkWave { from { transform: rotate(-18deg); } to { transform: rotate(16deg); } }
+.orbit { transform-origin: 136px 30px; animation: pkOrbit 2.4s linear infinite; }
+@keyframes pkOrbit { to { transform: rotate(360deg); } }
+.fx { position: absolute; left: 0; top: 0; }
+
+/* ---------- ADAPTATION ---------- */
+@media (max-width: 700px) { #pk-layer { --u: .78; } }
+@media (max-height: 520px) { #pk-layer { --u: .62; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pk-r, .pk-l { animation: none !important; transform: translate3d(var(--x0), 0, 0); }
+  .pk * { animation: none !important; }
+}
